@@ -169,6 +169,8 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/smartmet/wfs/*.c2t
 %{_datadir}/smartmet/wfs/XMLGrammarPool.dump
 %{_datadir}/smartmet/wfs/XMLSchemas.cache
+%dir %{_datadir}/smartmet/config-schema
+%{_datadir}/smartmet/config-schema/plugins.wfs.json
 
 %files -n %{SPECNAME}-devel
 %{_libdir}/libsmartmet-plugin-wfs.a
@@ -181,6 +183,10 @@ rm -rf $RPM_BUILD_ROOT
 
 * Fri Nov 13 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.11.13-1.fmi
 - Include cleanup: files include what they use, unnecessary includes removed. No functional changes
+
+* Wed Nov 11 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.11.11-2.fmi
+- Added a schema of the plugin's configuration settings, installed as
+  config-schema/plugins.wfs.json
 
 * Wed Nov 11 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.11.11-1.fmi
 - Fixed typos in messages, comments and identifiers

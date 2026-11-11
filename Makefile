@@ -137,6 +137,8 @@ install:
 	done
 	$(INSTALL_DATA) cnf/XMLGrammarPool.dump $(datadir)/smartmet/wfs/
 	$(INSTALL_DATA) cnf/XMLSchemas.cache $(datadir)/smartmet/wfs/
+	@mkdir -p $(datadir)/smartmet/config-schema
+	$(INSTALL_DATA) cnf/config-schema.json $(datadir)/smartmet/config-schema/plugins.wfs.json
 	$(INSTALL_DATA) $(wildcard libwfs/*.h) $(includedir)/smartmet/plugin/wfs/
 	$(INSTALL_DATA) $(wildcard libwfs/request/*.h) $(includedir)/smartmet/plugin/wfs/request/
 	$(INSTALL_DATA) $(LIBWFS) $(libdir)
