@@ -91,6 +91,10 @@ std::shared_ptr<xercesc::DOMDocument> Parser::parse_file(
     xercesc::LocalFileInputSource input(fn.get());
     return parse_input(input, std::move(root_element_cb));
   }
+  catch (const XmlError&)
+  {
+    throw;
+  }
   catch (...)
   {
     throw Fmi::Exception::Trace(BCP, "Operation failed!");
@@ -107,6 +111,10 @@ std::shared_ptr<xercesc::DOMDocument> Parser::parse_string(
     xercesc::MemBufInputSource input(
         (const XMLByte *)xml_data.c_str(), xml_data.length(), doc_id.c_str());
     return parse_input(input, std::move(root_element_cb));
+  }
+  catch (const XmlError&)
+  {
+    throw;
   }
   catch (...)
   {
@@ -130,10 +138,13 @@ std::shared_ptr<xercesc::DOMDocument> Parser::parse_input(const xercesc::InputSo
     std::shared_ptr<xercesc::DOMDocument> result(this->adoptDocument());
     return result;
   }
-  catch (const XmlError&)
+  catch (XmlError& error)
   {
-    throw Fmi::Exception::Trace(BCP, "XML error!")
-      .addDetails(error_handler->get_messages());
+    // Not converted to Fmi::Exception: the callers catch XmlError to report the errors of an
+    // XML request (PluginImpl::parse_xml_request) and to log invalid responses
+    if (error.get_messages().empty())
+      error.add_messages(error_handler->get_messages());
+    throw;
   }
   catch (...)
   {

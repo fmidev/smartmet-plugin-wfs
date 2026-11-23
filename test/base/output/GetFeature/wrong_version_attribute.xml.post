@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExceptionReport xmlns="http://www.opengis.net/ows/1.1"
+		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.opengis.net/ows/1.1 http://schemas.opengis.net/ows/1.1.0/owsExceptionReport.xsd"
+  version="2.0.0" xml:lang="">
+
+
+  <Exception exceptionCode="InvalidParameterValue"
+                   locator="version">
+    <ExceptionText>[SmartMet::Plugin::WFS::Xml::XmlError] XML parser failed</ExceptionText>
+    <ExceptionText>URI: /wfs</ExceptionText>
+    <ExceptionText>Content-Type: text/xml</ExceptionText>
+    <ExceptionText>Content: &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;wfs:GetFeature
+         service=&quot;WFS&quot; version=&quot;1.1.0&quot;
+         xmlns:wfs=&quot;http://www.opengis.net/wfs/2.0&quot;
+         xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
+         xsi:schemaLocation=&quot;http://www.opengis.net/wfs/2.0 http://schemas.opengis.net/wfs/2.0/wfs.xsd&quot;&gt;
+   &lt;wfs:StoredQuery id=&quot;ParamTest1&quot;&gt;
+     &lt;wfs:Parameter name=&quot;scalar&quot;&gt;foo&lt;/wfs:Parameter&gt;
+   &lt;/wfs:StoredQuery&gt;
+&lt;/wfs:GetFeature&gt;
+)</ExceptionText>
+    
+  </Exception>
+
+</ExceptionReport>
