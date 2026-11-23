@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wfs:GetFeature
+         service="WFS"
+         version="2.0.0"
+         count="1"
+         xmlns:wfs="http://www.opengis.net/wfs/2.0"
+         xmlns:gml="http://www.opengis.net/gml/3.2"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.opengis.net/wfs/2.0 http://schemas.opengis.net/wfs/2.0/wfs.xsd">
+   <wfs:StoredQuery id="fmi::observations::weather::simple">
+     <wfs:Parameter name="starttime">2013-08-05T08:00:00Z</wfs:Parameter>
+     <wfs:Parameter name="endtime">2013-08-05T10:00:00Z</wfs:Parameter>
+     <wfs:Parameter name="timestep">60</wfs:Parameter>
+     <wfs:Parameter name="parameters">t2m</wfs:Parameter>
+     <wfs:Parameter name="place">Hyvinkää</wfs:Parameter>
+   </wfs:StoredQuery>
+   <wfs:StoredQuery id="fmi::observations::weather::simple">
+     <wfs:Parameter name="starttime">2013-08-05T11:00:00Z</wfs:Parameter>
+     <wfs:Parameter name="endtime">2013-08-05T12:00:00Z</wfs:Parameter>
+     <wfs:Parameter name="timestep">60</wfs:Parameter>
+     <wfs:Parameter name="parameters">t2m</wfs:Parameter>
+     <wfs:Parameter name="place">Hyvinkää</wfs:Parameter>
+   </wfs:StoredQuery>
+</wfs:GetFeature>

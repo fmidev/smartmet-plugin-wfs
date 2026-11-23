@@ -252,7 +252,7 @@ void import_response_members(xercesc::DOMDocument& xml_doc,
                              std::size_t start_index,
                              std::size_t end_index,
                              std::size_t& member_ind,
-                             std::size_t& num_matched)
+                             std::size_t& num_returned)
 {
   using namespace xercesc;
 
@@ -266,10 +266,10 @@ void import_response_members(xercesc::DOMDocument& xml_doc,
   // Import required query response members
   for (std::size_t i = 0; i < num_members; i++)
   {
-    num_matched++;
     if ((member_ind >= start_index) and (member_ind <= end_index))
     {
       curr_num_returned++;
+      num_returned++;
       auto* imported_member = xml_doc.importNode(xps.get_item(i), true);
       fc_elem->appendChild(imported_member);
     }
@@ -338,7 +338,7 @@ void bw::Request::GetFeature::execute_multiple_queries(std::ostream& ost) const
     std::optional<std::string> time_stamp;
 
     std::size_t member_ind = 0;
-    std::size_t num_matched = 0;
+    std::size_t num_returned = 0;
     const std::size_t start_index = spp.get_start_index();
     const std::size_t count = spp.get_count();
     const std::size_t end_index = start_index + count - 1;
@@ -389,7 +389,7 @@ void bw::Request::GetFeature::execute_multiple_queries(std::ostream& ost) const
                                     start_index,
                                     end_index,
                                     member_ind,
-                                    num_matched);
+                                    num_returned);
           }
         }
         else
@@ -426,7 +426,7 @@ void bw::Request::GetFeature::execute_multiple_queries(std::ostream& ost) const
     }
 
     bwx::set_attr(*root, "numberMatched", str(format("%1%") % member_ind));
-    bwx::set_attr(*root, "numberReturned", str(format("%1%") % num_matched));
+    bwx::set_attr(*root, "numberReturned", str(format("%1%") % num_returned));
 
     if (not time_stamp)
     {
