@@ -178,7 +178,8 @@ void add_data_source_params(RequestParameterMap& params)
   std::set<std::string> keys = params.get_keys();
   for (const auto& k : keys)
   {
-    if (k == "meteoParameters")
+    // Note: the keys are in lower case unless the parameters are case sensitive
+    if (Fmi::ascii_tolower_copy(k) == "meteoparameters")
     {
       std::vector<SmartMet::Spine::Value> values = params.get_values(k);
       std::vector<std::string> mparams;
