@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExceptionReport xmlns="http://www.opengis.net/ows/1.1"
+		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.opengis.net/ows/1.1 http://schemas.opengis.net/ows/1.1.0/owsExceptionReport.xsd"
+  version="2.0.0">
+
+
+  <Exception exceptionCode="OperationParsingFailed">
+    <ExceptionText>SmartMet::Plugin::WFS::StoredQuery::extract_kvp_parameters: parameter &apos;Begin&apos; specified more than once (found 2 occurrences)</ExceptionText>
+    <ExceptionText>URI: /wfs?begin=20130805T080000Z&amp;Begin=20130805T090000Z&amp;end=20130805T100000Z&amp;parameter=t2m&amp;place=Kaisaniemi&amp;request=GetFeature&amp;storedquery_id=ObsTest</ExceptionText>
+    
+  </Exception>
+
+</ExceptionReport>

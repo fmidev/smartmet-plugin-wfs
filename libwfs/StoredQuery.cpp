@@ -458,7 +458,11 @@ void bw::StoredQuery::extract_kvp_parameters(const SmartMet::Spine::HTTP::Reques
 
       const auto* param_desc = config.get_param_desc(param_name);
 
-      if (forbidden.count(param_name))
+      // The occurrences and conflicts are checked using the configured name, since the request
+      // may spell the name differently when the parameters are not case sensitive
+      const std::string& desc_name = (param_desc != nullptr ? param_desc->name : param_name);
+
+      if (forbidden.count(Fmi::ascii_tolower_copy(desc_name)))
         throw_conflicting_param(method, item.first, param_desc);
 
       if (param_desc == nullptr)
@@ -473,7 +477,7 @@ void bw::StoredQuery::extract_kvp_parameters(const SmartMet::Spine::HTTP::Reques
       else
       {
         // Parameter is not yet processed, therefore compare with count + 1
-        check_param_max_occurs(param_name_set.count(param_name) + 1,
+        check_param_max_occurs(param_name_set.count(desc_name) + 1,
                                param_desc->max_occurs,
                                "SmartMet::Plugin::WFS::StoredQuery::extract_kvp_parameters",
                                param_name);
@@ -487,7 +491,7 @@ void bw::StoredQuery::extract_kvp_parameters(const SmartMet::Spine::HTTP::Reques
             forbidden.insert(Fmi::ascii_tolower_copy(it));
           }
 
-          param_name_set.insert(param_name);
+          param_name_set.insert(desc_name);
         }
         catch (...)
         {
@@ -549,7 +553,11 @@ void bw::StoredQuery::extract_xml_parameters(const xercesc::DOMElement& query_ro
       }
       else
       {
-        if (forbidden.count(param_name))
+        // The occurrences and conflicts are checked using the configured name, since the request
+        // may spell the name differently when the parameters are not case sensitive
+        const std::string& desc_name = param_desc->name;
+
+        if (forbidden.count(Fmi::ascii_tolower_copy(desc_name)))
         {
           std::string sep = " ";
           std::ostringstream msg;
@@ -568,7 +576,7 @@ void bw::StoredQuery::extract_xml_parameters(const xercesc::DOMElement& query_ro
           forbidden.insert(Fmi::ascii_tolower_copy(it));
         }
 
-        check_param_max_occurs(param_name_set.count(param_name) + 1,
+        check_param_max_occurs(param_name_set.count(desc_name) + 1,
                                param_desc->max_occurs,
                                "SmartMet::Plugin::WFS::StoredQuery::extract_xml_parameters",
                                param_name);
@@ -582,7 +590,7 @@ void bw::StoredQuery::extract_xml_parameters(const xercesc::DOMElement& query_ro
 	      query.params->insert_value(param_name, value);
 	    }
 
-	  param_name_set.insert(param_name);
+	  param_name_set.insert(desc_name);
 	} catch (Fmi::Exception& e) {
 	  e.addDetail("Query parameter name '" + param_name + "'");
 	  throw;
