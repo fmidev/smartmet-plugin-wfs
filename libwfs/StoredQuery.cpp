@@ -272,11 +272,13 @@ void bw::StoredQuery::execute(std::ostream& output, const std::string& language,
   }
 }
 
-const SmartMet::Spine::Value& bw::StoredQuery::get_param(const std::string& name) const
+SmartMet::Spine::Value bw::StoredQuery::get_param(const std::string& name) const
 {
   try
   {
-    auto range = params->get_map(false).equal_range(name);
+    // Note: get_map returns a copy, which must outlive the iterators and the value read from it
+    const auto param_map = params->get_map(false);
+    auto range = param_map.equal_range(name);
     if (range.first == range.second)
     {
       Fmi::Exception exception(BCP, "Mandatory parameter '" + name + "' missing!");
@@ -284,7 +286,7 @@ const SmartMet::Spine::Value& bw::StoredQuery::get_param(const std::string& name
       throw exception;
     }
 
-    const SmartMet::Spine::Value& v = (range.first++)->second;
+    const SmartMet::Spine::Value v = (range.first++)->second;
 
     if (range.first != range.second)
     {

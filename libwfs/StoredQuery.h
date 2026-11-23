@@ -91,7 +91,7 @@ class StoredQuery : public QueryBase
   bool get_use_debug_format() const { return debug_format; }
   void execute(std::ostream& output, const std::string& language, const std::optional<std::string>& hostname) const override;
 
-  const SmartMet::Spine::Value& get_param(const std::string& name) const;
+  SmartMet::Spine::Value get_param(const std::string& name) const;
 
   std::vector<SmartMet::Spine::Value> get_param_values(const std::string& name) const;
 
