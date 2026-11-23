@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExceptionReport xmlns="http://www.opengis.net/ows/1.1"
+		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.opengis.net/ows/1.1 http://schemas.opengis.net/ows/1.1.0/owsExceptionReport.xsd"
+  version="2.0.0">
+
+
+  <Exception exceptionCode="OperationParsingFailed">
+    <ExceptionText>Fmi::stoul failed to convert &apos;60abc&apos; to unsigned long</ExceptionText>
+    <ExceptionText>URI: /wfs</ExceptionText>
+    <ExceptionText>Content-Type: text/xml</ExceptionText>
+    <ExceptionText>Content: &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;wfs:GetFeature
+         service=&quot;WFS&quot;
+         version=&quot;2.0.0&quot;
+         xmlns:wfs=&quot;http://www.opengis.net/wfs/2.0&quot;
+         xmlns:gml=&quot;http://www.opengis.net/gml/3.2&quot;
+         xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
+         xsi:schemaLocation=&quot;http://www.opengis.net/wfs/2.0 http://schemas.opengis.net/wfs/2.0/wfs.xsd&quot;&gt;
+   &lt;wfs:StoredQuery id=&quot;ObsTest&quot;&gt;
+     &lt;wfs:Parameter name=&quot;begin&quot;&gt;2013-08-05T08:00:00Z&lt;/wfs:Parameter&gt;
+     &lt;wfs:Parameter name=&quot;end&quot;&gt;2013-08-05T10:00:00Z&lt;/wfs:Parameter&gt;
+     &lt;wfs:Parameter name=&quot;parameter&quot;&gt;t2m&lt;/wfs:Parameter&gt;
+     &lt;wfs:Parameter name=&quot;wmo&quot;&gt;2978&lt;/wfs:Parameter&gt;
+     &lt;wfs:Parameter name=&quot;timestep&quot;&gt;60abc&lt;/wfs:Parameter&gt;
+   &lt;/wfs:StoredQuery&gt;
+&lt;/wfs:GetFeature&gt;
+)</ExceptionText>
+    
+  </Exception>
+
+</ExceptionReport>
