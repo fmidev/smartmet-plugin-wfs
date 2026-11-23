@@ -1,0 +1,1 @@
+service=WFS&version=2.0.0&request=getPropertyValue&storedquery_id=fmi::observations::weather::simple&place=Kumpula&starttime=2013-08-05T08:00:00Z&endtime=2013-08-05T12:00:00Z&timestep=60&parameters=t2m&VALUEREFERENCE=wfs:FeatureCollection/wfs:member/BsWfs:BsWfsElement/BsWfs:ParameterValue&startindex=1

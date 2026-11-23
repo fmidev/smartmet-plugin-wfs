@@ -417,7 +417,8 @@ void GetPropertyValue::calculate_loop_limits(const std::optional<int>& max_membe
 
     count = std::min(count, num_members);
 
-    last = first + count - 1;
+    // Do not index past the last member when the start index is not zero
+    last = std::min(first + count, num_members) - 1;
   }
   catch (...)
   {
