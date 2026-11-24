@@ -1,0 +1,111 @@
+Global data object:
+
+   firstTime = "2008-09-09T03:00:00Z";
+   fmi_apikey = "foobar";
+   fmi_apikey_prefix = "/fmi-apikey/";
+   hostname = "opendata.fmi.fi";
+   language = "eng";
+   lastTime = "2008-09-09T03:00:00Z";
+   metadata = {
+                'boundingBox' : {
+                                  'lowerLeft' : {
+                                                  'lat' : 60.0424957275,
+                                                  'lon' : 24.1567726135
+                                                },
+                                  'upperRight' : {
+                                                   'lat' : 60.7319412231,
+                                                   'lon' : 24.977312088
+                                                 }
+                                },
+                'xDim' : 2,
+                'yDim' : 3
+              };
+   missingText = "nan";
+   producerName = "ecmwf_skandinavia_painepinta";
+   protocol = "http://";
+   responseTimestamp = "2012-12-12T12:12:12Z";
+   returnArray = [
+                   {
+                     'Humidity' : {
+                                    'name' : "Humidity",
+                                    'newbasenum' : 13,
+                                    'timeSteps' : [
+                                                    {
+                                                      'data' : [
+                                                                 "19.9",
+                                                                 "17.0",
+                                                                 "33.7",
+                                                                 "32.2",
+                                                                 "81.7",
+                                                                 "76.7"
+                                                               ],
+                                                      'newbasenum' : 13,
+                                                      'param' : "Humidity",
+                                                      'time' : "2008-09-09T03:00:00Z"
+                                                    }
+                                                  ]
+                                  },
+                     'Temperature' : {
+                                       'name' : "Temperature",
+                                       'newbasenum' : 4,
+                                       'timeSteps' : [
+                                                       {
+                                                         'data' : [
+                                                                    "7.4",
+                                                                    "7.6",
+                                                                    "7.2",
+                                                                    "7.4",
+                                                                    "6.4",
+                                                                    "6.7"
+                                                                  ],
+                                                         'newbasenum' : 4,
+                                                         'param' : "Temperature",
+                                                         'time' : "2008-09-09T03:00:00Z"
+                                                       }
+                                                     ]
+                                     }
+                   },
+                   {
+                     'Humidity' : {
+                                    'name' : "Humidity",
+                                    'newbasenum' : 13,
+                                    'timeSteps' : [
+                                                    {
+                                                      'data' : [
+                                                                 "87.6",
+                                                                 "82.3",
+                                                                 "84.7",
+                                                                 "76.5",
+                                                                 "93.9",
+                                                                 "87.4"
+                                                               ],
+                                                      'newbasenum' : 13,
+                                                      'param' : "Humidity",
+                                                      'time' : "2008-09-09T03:00:00Z"
+                                                    }
+                                                  ]
+                                  },
+                     'Temperature' : {
+                                       'name' : "Temperature",
+                                       'newbasenum' : 4,
+                                       'timeSteps' : [
+                                                       {
+                                                         'data' : [
+                                                                    "-14.3",
+                                                                    "-14.2",
+                                                                    "-14.0",
+                                                                    "-13.7",
+                                                                    "-13.9",
+                                                                    "-13.6"
+                                                                  ],
+                                                         'newbasenum' : 4,
+                                                         'param' : "Temperature",
+                                                         'time' : "2008-09-09T03:00:00Z"
+                                                       }
+                                                     ]
+                                     }
+                   }
+                 ];
+   scaleFactor = 1;
+   timeSteps = 1
+ 

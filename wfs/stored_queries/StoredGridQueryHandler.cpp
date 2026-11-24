@@ -90,7 +90,6 @@ namespace
 const char* P_PRODUCER = "producer";
 const char* P_ORIGIN_TIME = "originTime";
 const char* P_PARAM = "param";
-const char* P_LEVEL = "level";
 const char* P_LEVEL_TYPE = "levelType";
 const char* P_LEVEL_VALUE = "levelValue";
 const char* P_MISSING_TEXT = "missingText";
@@ -852,11 +851,11 @@ void StoredGridQueryHandler::parse_levels(
 
     dest.level_type = params.get_single<std::string>(P_LEVEL_TYPE);
 
-    std::vector<int64_t> levels;
-    params.get<int64_t>(P_LEVEL, std::back_inserter(levels));
-    for (int64_t level : levels)
+    std::vector<double> levels;
+    params.get<double>(P_LEVEL_VALUE, std::back_inserter(levels));
+    for (double level : levels)
     {
-      int tmp = cast_int_type<int>(level);
+      int tmp = static_cast<int>(level);
       if (!dest.levels.insert(tmp).second)
       {
         Fmi::Exception exception(BCP, "Duplicate level '" + std::to_string(tmp) + "'!");
