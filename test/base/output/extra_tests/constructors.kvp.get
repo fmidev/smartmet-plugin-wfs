@@ -1133,6 +1133,128 @@
 				}
 			]
 		},
+		"wfs_stored_qe_download_handler_factory" : 
+		{
+			"description" : "Forecast data: download when data source is QEngine",
+			"parameters" : 
+			{
+				"beginTime" : 
+				{
+					"description" : "The start time of the requested time period (YYYY-MM-DDTHHMIZ).",
+					"is_array" : true,
+					"mandatory" : false,
+					"max_size" : 1,
+					"min_size" : 0,
+					"step" : 1,
+					"type" : "posix_time"
+				},
+				"boundingBox" : 
+				{
+					"description" : "The geographical location / area expressed by the bounding box coordinates",
+					"is_array" : false,
+					"mandatory" : false,
+					"type" : "bounding_box"
+				},
+				"endTime" : 
+				{
+					"description" : "The end time of the requested time period (YYYY-MM-DDTHHMIZ).",
+					"is_array" : true,
+					"mandatory" : false,
+					"max_size" : 1,
+					"min_size" : 0,
+					"step" : 1,
+					"type" : "posix_time"
+				},
+				"format" : 
+				{
+					"description" : "The format used in the response. The default value is \"grib2\".",
+					"is_array" : true,
+					"mandatory" : false,
+					"max_size" : 1,
+					"min_size" : 0,
+					"step" : 1,
+					"type" : "string"
+				},
+				"fullInterval" : 
+				{
+					"description" : "If non zero then the full specified time interval must be present in the model data for the model to be used. Otherwise the overlapping is sufficient.",
+					"is_array" : false,
+					"mandatory" : false,
+					"type" : "long"
+				},
+				"levelType" : 
+				{
+					"description" : "An array of level types used in the query.",
+					"is_array" : true,
+					"mandatory" : false,
+					"max_size" : 65535,
+					"min_size" : 0,
+					"step" : 1,
+					"type" : "string"
+				},
+				"levelValue" : 
+				{
+					"description" : "An array of the model levels that can be used in the query. An empty array means that all the levels can be used.",
+					"is_array" : true,
+					"mandatory" : false,
+					"max_size" : 65535,
+					"min_size" : 0,
+					"step" : 1,
+					"type" : "double"
+				},
+				"meteoParam" : 
+				{
+					"description" : "An array of fields whose values should be returned in the response.",
+					"is_array" : true,
+					"mandatory" : false,
+					"max_size" : 65535,
+					"min_size" : 0,
+					"step" : 1,
+					"type" : "string"
+				},
+				"originTime" : 
+				{
+					"description" : "",
+					"is_array" : true,
+					"mandatory" : false,
+					"max_size" : 1,
+					"min_size" : 0,
+					"step" : 1,
+					"type" : "posix_time"
+				},
+				"producer" : 
+				{
+					"description" : "An array of supported formats. The default value is \"grib2,grib1,netcdf\"). The \"grib2\" format is supported even if it is not defined at the array.",
+					"is_array" : true,
+					"mandatory" : false,
+					"max_size" : 1,
+					"min_size" : 0,
+					"step" : 1,
+					"type" : "string"
+				},
+				"projection" : 
+				{
+					"description" : "The coordinate projection used in the response.",
+					"is_array" : true,
+					"mandatory" : false,
+					"max_size" : 1,
+					"min_size" : 0,
+					"step" : 1,
+					"type" : "string"
+				}
+			},
+			"stored_queries" : 
+			[
+				{
+					"name" : "QEDownloadTest",
+					"return_types" : 
+					[
+						"omso:GridSeriesObservation"
+					],
+					"template" : "hash_dump.c2t"
+				}
+			]
+		},
 		"wfs_stored_sounding_handler_factory" : 
 		{
 			"description" : "",

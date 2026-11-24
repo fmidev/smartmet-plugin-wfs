@@ -1,0 +1,278 @@
+Global data object:
+
+   fmi_apikey = "foobar";
+   fmi_apikey_prefix = "/fmi-apikey/";
+   hostname = "opendata.fmi.fi";
+   hosts = {
+             'wms' : "wms.fmi.fi"
+           };
+   language = "eng";
+   named_parameters = {
+                        'defaultmeteoparam' : [
+                                                "Temperature"
+                                              ],
+                        'format' : [
+                                     "grib2"
+                                   ],
+                        'projection' : [
+                                         "epsg:4326"
+                                       ]
+                      };
+   numMatched = 1;
+   numReturned = 1;
+   param_sets = [
+                  {
+                    'URL' : "producer=pal_skandinavia&param=Temperature&bbox=-9.0987063271781,51.3,49,72.642084080345&origintime=2008-08-05T06:31:00Z&starttime=2008-08-05T12:00:00Z&endtime=2008-08-06T12:00:00Z&format=grib2&projection=epsg:4326",
+                    'params' : {
+                                 '_WKT' : [
+                                            "PROJCS[\"FMI_Polar_Stereographic\",GEOGCS[\"FMI_Sphere\",DATUM[\"FMI_2007\",SPHEROID[\"FMI_Sphere\",6371220,0]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",60],PARAMETER[\"central_meridian\",20],UNIT[\"Metre\",1.0]]"
+                                          ],
+                                 '_areaHeight' : [
+                                                   "2236.2708538191"
+                                                 ],
+                                 '_areaWidth' : [
+                                                  "2015.9907011815"
+                                                ],
+                                 '_aspectRatio' : [
+                                                    "0.90149665803612"
+                                                  ],
+                                 '_bllat' : [
+                                              "51.3"
+                                            ],
+                                 '_bllon' : [
+                                              "6"
+                                            ],
+                                 '_brlat' : [
+                                              "51.308475951943"
+                                            ],
+                                 '_brlon' : [
+                                              "33.945513439135"
+                                            ],
+                                 '_firstTime' : [
+                                                  "20080805T030000Z"
+                                                ],
+                                 '_lastTime' : [
+                                                 "20080809T060000Z"
+                                               ],
+                                 '_level' : [
+                                              "0"
+                                            ],
+                                 '_nTimeSteps' : [
+                                                   "100"
+                                                 ],
+                                 '_parameters' : [
+                                                   "Temperature",
+                                                   "DewPoint",
+                                                   "KIndex",
+                                                   "Pressure",
+                                                   "Humidity",
+                                                   "RadiationLW",
+                                                   "RadiationGlobal",
+                                                   "WindSpeedMS",
+                                                   "WindDirection",
+                                                   "WindVectorMS",
+                                                   "HourlyMaximumGust",
+                                                   "WindUMS",
+                                                   "WindVMS",
+                                                   "TotalCloudCover",
+                                                   "LowCloudCover",
+                                                   "MediumCloudCover",
+                                                   "HighCloudCover",
+                                                   "MiddleAndLowCloudCover",
+                                                   "Precipitation1h",
+                                                   "PrecipitationForm",
+                                                   "PrecipitationType",
+                                                   "ProbabilityThunderstorm",
+                                                   "FogIntensity",
+                                                   "WeatherSymbol3",
+                                                   "WeatherSymbol1",
+                                                   "PoP"
+                                                 ],
+                                 '_timeStep' : [
+                                                 "60"
+                                               ],
+                                 '_ullat' : [
+                                              "70.181420321658"
+                                            ],
+                                 '_ullon' : [
+                                              "-9.0987063271781"
+                                            ],
+                                 '_urlat' : [
+                                              "70.2"
+                                            ],
+                                 '_urlon' : [
+                                              "49"
+                                            ],
+                                 '_xNumber' : [
+                                                "135"
+                                              ],
+                                 '_xResolution' : [
+                                                    "15.044706725235"
+                                                  ],
+                                 '_yNumber' : [
+                                                "150"
+                                              ],
+                                 '_yResolution' : [
+                                                    "15.008529220262"
+                                                  ],
+                                 'calcBBox' : [
+                                                "-9.0987063271781",
+                                                "51.3",
+                                                "49",
+                                                "72.642084080345"
+                                              ],
+                                 'crs' : [
+                                           "EPSG:4326"
+                                         ],
+                                 'featureId' : [
+                                                 "WFS-nREddI_eLRZr0G.S8UHRvbUyt4KJTowrlGLE3992zfhyVMvPpC0sWXPp3VNO3La4.hUJWCaqEzsu7JU07ctrj6FQmYJqoTMzb.W3D0rKz8tOJk2M3XZsk7umXl2w7JITU25emXfQw8sO2tapl28MvLD068srU38tOfTuqaduW1x9CoSsnuxocOW_J1x5eVb3DDsv89eHdk07sPbThanDlv1ZcfTTv3VqZeHPO6dNGbJs3OfTfyy5OPXLy839OStyjFib..7Zvw5KmXn0AA--"
+                                               ],
+                                 'firstTime' : [
+                                                 "2008-08-05T03:00:00Z"
+                                               ],
+                                 'format' : [
+                                              "grib2"
+                                            ],
+                                 'intersection' : [
+                                                    "-7.6663 69.2626",
+                                                    "-6.3586 68.3349",
+                                                    "-5.1612 67.3999",
+                                                    "-4.0616 66.4593",
+                                                    "-3.0491 65.5141",
+                                                    "-2.1142 64.5654",
+                                                    "-1.2488 63.6143",
+                                                    "-0.4458 62.6614",
+                                                    "0.3011 61.7076",
+                                                    "0.9973 60.7535",
+                                                    "1.6476 59.7997",
+                                                    "2.2562 58.8467",
+                                                    "2.8270 57.8950",
+                                                    "3.3631 56.9450",
+                                                    "3.8677 55.9970",
+                                                    "4.3433 55.0515",
+                                                    "4.7924 54.1088",
+                                                    "5.2169 53.1691",
+                                                    "5.6189 52.2328",
+                                                    "6.0000 51.3000",
+                                                    "7.3498 51.4995",
+                                                    "8.7141 51.6792",
+                                                    "10.0915 51.8387",
+                                                    "11.4805 51.9777",
+                                                    "12.8797 52.0959",
+                                                    "14.2875 52.1931",
+                                                    "15.7022 52.2689",
+                                                    "17.1222 52.3234",
+                                                    "18.5457 52.3563",
+                                                    "19.9711 52.3676",
+                                                    "21.3964 52.3572",
+                                                    "22.8201 52.3252",
+                                                    "24.2403 52.2716",
+                                                    "25.6552 52.1965",
+                                                    "27.0633 52.1003",
+                                                    "28.4629 51.9829",
+                                                    "29.8524 51.8447",
+                                                    "31.2302 51.6860",
+                                                    "32.5951 51.5072",
+                                                    "33.9455 51.3085",
+                                                    "34.3253 52.2415",
+                                                    "34.7258 53.1782",
+                                                    "35.1489 54.1181",
+                                                    "35.5963 55.0612",
+                                                    "36.0703 56.0070",
+                                                    "36.5732 56.9553",
+                                                    "37.1076 57.9057",
+                                                    "37.6764 58.8578",
+                                                    "38.2831 59.8113",
+                                                    "38.9313 60.7655",
+                                                    "39.6252 61.7201",
+                                                    "40.3698 62.6744",
+                                                    "41.1704 63.6278",
+                                                    "42.0332 64.5795",
+                                                    "42.9654 65.5288",
+                                                    "43.9752 66.4747",
+                                                    "45.0719 67.4160",
+                                                    "46.2662 68.3517",
+                                                    "47.5708 69.2803",
+                                                    "49.0000 70.2000",
+                                                    "46.5084 70.6395",
+                                                    "43.9040 71.0419",
+                                                    "41.1902 71.4046",
+                                                    "38.3731 71.7251",
+                                                    "35.4610 72.0008",
+                                                    "32.4646 72.2297",
+                                                    "29.3975 72.4096",
+                                                    "26.2750 72.5391",
+                                                    "23.1148 72.6168",
+                                                    "19.9354 72.6421",
+                                                    "16.7565 72.6147",
+                                                    "13.5974 72.5348",
+                                                    "10.4769 72.4033",
+                                                    "7.4123 72.2213",
+                                                    "4.4191 71.9906",
+                                                    "1.5106 71.7129",
+                                                    "-1.3024 71.3907",
+                                                    "-4.0118 71.0263",
+                                                    "-6.6118 70.6223",
+                                                    "-9.0987 70.1814",
+                                                    "-7.6663 69.2626"
+                                                  ],
+                                 'lastTime' : [
+                                                "2008-08-09T06:00:00Z"
+                                              ],
+                                 'level' : [
+                                             "0"
+                                           ],
+                                 'modelBBox' : [
+                                                 "-9.0987063271781",
+                                                 "51.3",
+                                                 "49",
+                                                 "72.642084080345"
+                                               ],
+                                 'originTime' : [
+                                                  "2008-08-05T06:31:00Z"
+                                                ],
+                                 'param' : [
+                                             "Temperature"
+                                           ],
+                                 'phenomenonBeginTime' : [
+                                                           "2008-08-05T12:00:00Z"
+                                                         ],
+                                 'phenomenonEndTime' : [
+                                                         "2008-08-06T12:00:00Z"
+                                                       ],
+                                 'producer' : [
+                                                "pal_skandinavia"
+                                              ],
+                                 'units' : [
+                                             "grib"
+                                           ]
+                               }
+                  }
+                ];
+   protocol = "http://";
+   queryNum = 1;
+   query_parameters = {
+                        'beginTime' : [
+                                        "20080805T120000Z"
+                                      ],
+                        'endTime' : [
+                                      "20080806T120000Z"
+                                    ],
+                        'format' : [
+                                     "grib2"
+                                   ],
+                        'fullInterval' : [
+                                           "1"
+                                         ],
+                        'meteoParam' : [
+                                         "Temperature"
+                                       ],
+                        'projection' : [
+                                         "epsg::4326"
+                                       ],
+                        'storedquery_id' : [
+                                             "QEDownloadTest"
+                                           ]
+                      };
+   responseTimestamp = "2012-12-12T12:12:12Z"
+ 

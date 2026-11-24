@@ -528,10 +528,7 @@ bool StoredQEDownloadQueryHandler::model_time_selected(const qe::MetaData& meta_
       }
       return false;
     }
-    if (start_time.is_not_a_date_time() and not end_time.is_not_a_date_time())
-    {
-    }
-    else
+    if (start_time.is_not_a_date_time() != end_time.is_not_a_date_time())
     {
       Fmi::Exception exception(
           BCP, "Both or none of the parameters 'starttime' and 'endtime' must be specified!");

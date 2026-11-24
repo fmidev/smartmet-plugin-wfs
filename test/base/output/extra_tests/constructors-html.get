@@ -24,6 +24,8 @@
 <td>Observation data (general, no lightning, aviation or multi-sensor)</td></tr>
 <tr><td><a href="/admin?what=wfs:constructors&format=html&handler=wfs_stored_geoserver_handler_factory">wfs_stored_geoserver_handler_factory</a></td>
 <td>Geographical data downloading</td></tr>
+<tr><td><a href="/admin?what=wfs:constructors&format=html&handler=wfs_stored_qe_download_handler_factory">wfs_stored_qe_download_handler_factory</a></td>
+<td>Forecast data: download when data source is QEngine</td></tr>
 <tr><td><a href="/admin?what=wfs:constructors&format=html&handler=wfs_stored_sounding_handler_factory">wfs_stored_sounding_handler_factory</a></td>
 <td></td></tr>
 </table>
