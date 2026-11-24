@@ -9,6 +9,7 @@
 #include "XmlError.h"
 #include "XmlUtils.h"
 #include <boost/format.hpp>
+#include <macgyver/Cancellation.h>
 #include <macgyver/Exception.h>
 #include <macgyver/StringConversion.h>
 #include <macgyver/TypeName.h>
@@ -614,6 +615,8 @@ bool GetPropertyValue::collect_query_responses(std::vector<std::string>& query_r
 
     for (const auto& query_ptr : queries)
     {
+      Fmi::check_cancelled();
+
       std::optional<std::string> cached_response = query_ptr->get_cached_response();
 
       if (cached_response)

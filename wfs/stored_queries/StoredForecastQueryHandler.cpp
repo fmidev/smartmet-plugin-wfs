@@ -17,6 +17,7 @@
 #include <engines/querydata/MetaQueryOptions.h>
 #include <engines/querydata/ParameterOptions.h>
 #include <engines/querydata/Q.h>
+#include <macgyver/Cancellation.h>
 #include <macgyver/Exception.h>
 #include <macgyver/StringConversion.h>
 #include <macgyver/TimeFormatter.h>
@@ -289,6 +290,8 @@ void bw::StoredForecastQueryHandler::query(const StoredQuery& stored_query,
 
         for (std::size_t group_id = 0; group_id < num_groups; group_id++)
         {
+          Fmi::check_cancelled();
+
           CTPP::CDT& group = hash["groups"][group_id];
 
           FeatureID feature_id(get_config()->get_query_id(), params.get_map(true), sq_id);
@@ -716,6 +719,8 @@ std::shared_ptr<SmartMet::Spine::Table> bw::StoredForecastQueryHandler::extract_
     int row = 0;
     for (const auto& tloc : query.locations)
     {
+      Fmi::check_cancelled();
+
       SmartMet::Spine::LocationPtr loc = tloc.second;
       const std::string place = tloc.second->name;
       const std::string country = geo_engine->countryName(loc->iso2, language);

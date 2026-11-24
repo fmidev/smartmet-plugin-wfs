@@ -31,6 +31,7 @@
 #include <grid-files/grid/GridValue.h>
 #include <grid-files/grid/GridValueList.h>
 #include <grid-files/identification/GridDef.h>
+#include <macgyver/Cancellation.h>
 #include <macgyver/DateTime.h>
 #include <macgyver/Exception.h>
 #include <macgyver/StringConversion.h>
@@ -493,6 +494,8 @@ void StoredGridForecastQueryHandler::query(const StoredQuery& stored_query,
 
         for (std::size_t group_id = 0; group_id < num_groups; group_id++)
         {
+          Fmi::check_cancelled();
+
           CTPP::CDT& group = hash["groups"][group_id];
 
           FeatureID feature_id(get_config()->get_query_id(), params.get_map(true), sq_id);
@@ -1107,6 +1110,8 @@ Table_sptr StoredGridForecastQueryHandler::extract_forecast(Query& wfsQuery) con
     uint rowCount = 0;
     for (auto tloc = wfsQuery.locations.begin(); tloc != wfsQuery.locations.end(); ++tloc)
     {
+      Fmi::check_cancelled();
+
       T::AttributeList attributeList;
 
       Spine::LocationPtr loc = tloc->second;

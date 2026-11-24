@@ -874,6 +874,8 @@ void StoredObsQueryHandler::query(const StoredQuery& query,
 
         for (int group_id = 0; group_id < num_groups; group_id++)
         {
+          Fmi::check_cancelled();
+
           CTPP::CDT& group = hash["groups"][group_id];
           set_group_info(group, ctx, group_map.at(group_id), crs, support_quality_info);
 
