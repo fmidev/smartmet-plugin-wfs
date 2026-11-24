@@ -1,0 +1,1 @@
+GET /wfs?request=GetFeature&storedquery_id=forecast::parameter&place=Helsinki&starttime=2008-08-05T12:00:00Z&endtime=2008-08-07T00:00:00Z&parameter=temperature&models=pal&origintime=2008-08-05T05:00:00Z HTTP/1.0

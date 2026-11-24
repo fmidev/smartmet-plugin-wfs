@@ -1107,12 +1107,21 @@ Table_sptr StoredGridForecastQueryHandler::extract_forecast(Query& wfsQuery) con
     wfsQuery.have_model_area = false;
     Table_sptr output(new Spine::Table);
 
+    // The requested origin time: processGridQuery replaces wfsQuery.origin_time with the
+    // analysis time of the generation used
+    std::string requestedOriginTime;
+    if (wfsQuery.origin_time)
+      requestedOriginTime = Fmi::to_iso_string(*wfsQuery.origin_time);
+
     uint rowCount = 0;
     for (auto tloc = wfsQuery.locations.begin(); tloc != wfsQuery.locations.end(); ++tloc)
     {
       Fmi::check_cancelled();
 
       T::AttributeList attributeList;
+
+      if (!requestedOriginTime.empty())
+        attributeList.addAttribute("analysisTime", requestedOriginTime);
 
       Spine::LocationPtr loc = tloc->second;
       const std::string place = tloc->second->name;
