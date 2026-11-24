@@ -1133,6 +1133,162 @@
 				}
 			]
 		},
+		"wfs_stored_grid_handler_factory" : 
+		{
+			"description" : "Forecast data: download in grid format (grib1, grib2, NetCDF)",
+			"parameters" : 
+			{
+				"beginTime" : 
+				{
+					"description" : "The start time of the requested time period (YYYY-MM-DDTHHMIZ).",
+					"is_array" : false,
+					"mandatory" : false,
+					"type" : "posix_time"
+				},
+				"boundingBox" : 
+				{
+					"description" : "The geographical location / area expressed by the bounding box coordinates",
+					"is_array" : false,
+					"mandatory" : false,
+					"type" : "bounding_box"
+				},
+				"dataCRS" : 
+				{
+					"description" : "The coordinate projection used in the response.",
+					"is_array" : false,
+					"mandatory" : true,
+					"type" : "string"
+				},
+				"datastep" : 
+				{
+					"description" : "The spatial data interval for output.",
+					"is_array" : false,
+					"mandatory" : false,
+					"type" : "unsigned long"
+				},
+				"endTime" : 
+				{
+					"description" : "The end time of the requested time period (YYYY-MM-DDTHHMIZ).",
+					"is_array" : false,
+					"mandatory" : false,
+					"type" : "posix_time"
+				},
+				"hours" : 
+				{
+					"description" : "requested times expressed in the list of hours (for example \u201c12,13,18,19\u201d)",
+					"is_array" : true,
+					"mandatory" : false,
+					"max_size" : 65535,
+					"min_size" : 0,
+					"step" : 1,
+					"type" : "unsigned long"
+				},
+				"levelType" : 
+				{
+					"description" : "The level type that can be used in the query.",
+					"is_array" : false,
+					"mandatory" : false,
+					"type" : "string"
+				},
+				"levelValue" : 
+				{
+					"description" : "",
+					"is_array" : true,
+					"mandatory" : false,
+					"max_size" : 65535,
+					"min_size" : 0,
+					"step" : 1,
+					"type" : "double"
+				},
+				"missingText" : 
+				{
+					"description" : "The value that is returned when the value of the requested field is missing.",
+					"is_array" : false,
+					"mandatory" : true,
+					"type" : "string"
+				},
+				"originTime" : 
+				{
+					"description" : "The origin time of the weather models that should be used. This might be omitted in the query.",
+					"is_array" : false,
+					"mandatory" : false,
+					"type" : "posix_time"
+				},
+				"param" : 
+				{
+					"description" : "An array of fields whose values should be returned in the response.",
+					"is_array" : true,
+					"mandatory" : false,
+					"max_size" : 65535,
+					"min_size" : 0,
+					"step" : 1,
+					"type" : "string"
+				},
+				"precision" : 
+				{
+					"description" : "This attribute specifies the precision (= number of decimals) of the response data.",
+					"is_array" : false,
+					"mandatory" : false,
+					"type" : "unsigned long"
+				},
+				"producer" : 
+				{
+					"description" : "An array of the data producer names.",
+					"is_array" : false,
+					"mandatory" : true,
+					"type" : "string"
+				},
+				"scaleFactor" : 
+				{
+					"description" : "The scale factor for the returned data.",
+					"is_array" : false,
+					"mandatory" : false,
+					"type" : "unsigned long"
+				},
+				"startStep" : 
+				{
+					"description" : "The index number of the first selected time step since the start time.",
+					"is_array" : false,
+					"mandatory" : false,
+					"type" : "unsigned long"
+				},
+				"timeStep" : 
+				{
+					"description" : "The time interval between the requested records expressed in minutes.",
+					"is_array" : false,
+					"mandatory" : false,
+					"type" : "unsigned long"
+				},
+				"timeSteps" : 
+				{
+					"description" : "The number of the requested time steps (= number of data records).",
+					"is_array" : false,
+					"mandatory" : false,
+					"type" : "unsigned long"
+				},
+				"times" : 
+				{
+					"description" : "The requested times expressed in the list of hours and minutes HHMM (for example \u201c1200,1230,1300,1330\u201d).",
+					"is_array" : true,
+					"mandatory" : false,
+					"max_size" : 999,
+					"min_size" : 0,
+					"step" : 1,
+					"type" : "unsigned long"
+				}
+			},
+			"stored_queries" : 
+			[
+				{
+					"name" : "GridTest",
+					"return_types" : 
+					[
+						"omso:GridSeriesObservation"
+					],
+					"template" : "hash_dump.c2t"
+				}
+			]
+		},
 		"wfs_stored_qe_download_handler_factory" : 
 		{
 			"description" : "Forecast data: download when data source is QEngine",

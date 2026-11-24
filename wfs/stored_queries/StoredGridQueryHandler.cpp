@@ -898,8 +898,17 @@ void StoredGridQueryHandler::parse_params(const RequestParameterMap& param, Quer
     param.get<std::string>(P_PARAM, std::back_inserter(names));
     for (const std::string& name : names)
     {
+      const Parameter parameter = ParameterFactory::instance().parse(name);
+
+      // A repeated parameter is returned once: the result has one entry per parameter name
+      if (std::any_of(dest.data_params.begin(),
+                      dest.data_params.end(),
+                      [&parameter](const Parameter& p)
+                      { return p.name() == parameter.name() && p.number() == parameter.number(); }))
+        continue;
+
       std::size_t ind = dest.data_params.size();
-      dest.data_params.push_back(ParameterFactory::instance().parse(name));
+      dest.data_params.push_back(parameter);
       if (dest.first_data_ind == 0)
         dest.first_data_ind = ind;
       dest.last_data_ind = ind;

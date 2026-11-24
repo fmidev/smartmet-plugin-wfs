@@ -1,0 +1,1 @@
+request=GetFeature&storedquery_id=GridTest&starttime=2008-09-09T03:00:00Z&endtime=2008-09-09T03:00:00Z&timestep=180&bbox=24,60,25,61,EPSG::4326&parameters=Temperature,Temperature
