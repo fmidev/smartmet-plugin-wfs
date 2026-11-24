@@ -7,6 +7,7 @@
 #include "WfsException.h"
 #include <boost/format.hpp>
 #include <boost/thread.hpp>
+#include <macgyver/Cancellation.h>
 #include <macgyver/DateTime.h>
 #include <macgyver/Exception.h>
 #include <macgyver/TemplateFormatter.h>
@@ -38,6 +39,10 @@ ErrorResponseGenerator::ErrorResponse ErrorResponseGenerator::create_error_respo
     const std::exception_ptr eptr = std::current_exception();
     if (!eptr)
       throw Fmi::Exception(BCP, "[INTERNAL ERROR]: must not be be called outside an exception context");
+
+    // A cancelled request is not answered with an error response of its own, the server
+    // replaces the response
+    Fmi::rethrow_if_cancelled();
 
     try
     {
