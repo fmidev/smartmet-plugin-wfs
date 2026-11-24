@@ -228,7 +228,7 @@ void CapabilitiesConf::apply(CTPP::CDT& hash, const std::string& language) const
   if (phone) {
     CTPP::CDT& p = hash["phone"];
     put(p, "voice", phone->voice, language);
-    put(p, "fax", phone->voice, language);
+    put(p, "fax", phone->fax, language);
   }
   if (address) {
     CTPP::CDT& f = hash["address"];
