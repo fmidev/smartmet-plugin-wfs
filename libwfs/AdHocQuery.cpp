@@ -142,6 +142,8 @@ bool read_literal(const SmartMet::Spine::Value& value, bool match_case, std::str
         limit_value = Fmi::ascii_tolower_copy(limit_value);
       }
 
+      // An apostrophe is doubled in an XPath string literal
+      boost::algorithm::replace_all(limit_value, "'", "''");
       limit_value = "'" + limit_value + "'";
       return true;
     }
