@@ -58,7 +58,8 @@ bw::GetDataSetByIdHandler::GetDataSetByIdHandler(SmartMet::Spine::Reactor* react
           config->get_mandatory_config_param<std::string>(item, "stored_query");
       const auto ns =
           config->get_optional_config_param<std::string>(item, "namespace", "FI");
-      if (not data_set_map.insert(std::make_pair(ds_id, sq_id)).second)
+      // The data set is looked up in lower case
+      if (not data_set_map.insert(std::make_pair(Fmi::ascii_tolower_copy(ds_id), sq_id)).second)
       {
         throw Fmi::Exception(BCP, "Duplicate data set ID '" + ds_id + "'!");
       }

@@ -269,6 +269,10 @@
           <inspire_common:Code>2000005</inspire_common:Code>
           <inspire_common:Namespace>FI</inspire_common:Namespace>
         </inspire_dls:SpatialDataSetIdentifier>
+        <inspire_dls:SpatialDataSetIdentifier>
+          <inspire_common:Code>FMI-2000006</inspire_common:Code>
+          <inspire_common:Namespace>FI</inspire_common:Namespace>
+        </inspire_dls:SpatialDataSetIdentifier>
 
       </inspire_dls:ExtendedCapabilities>
     </ows:ExtendedCapabilities>
