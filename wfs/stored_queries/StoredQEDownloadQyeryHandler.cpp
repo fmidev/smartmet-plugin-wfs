@@ -214,7 +214,9 @@ StoredQEDownloadQueryHandler::StoredQEDownloadQueryHandler(
     tmp1.clear();
     if (config->get_config_array<std::string>("formats", tmp1))
     {
-      std::copy(tmp1.begin(), tmp1.end(), std::inserter(formats, formats.begin()));
+      // The requested format is compared in lower case
+      for (const auto& format : tmp1)
+        formats.insert(Fmi::ascii_tolower_copy(format));
     }
     else
     {
@@ -222,9 +224,6 @@ StoredQEDownloadQueryHandler::StoredQEDownloadQueryHandler(
       std::string formatList[] = {"grib2", "grib1", "netcdf"};
       formats.insert(formatList, formatList + 3);
     }
-
-    for (auto format : formats)
-      Fmi::ascii_tolower(format);
 
     if (debug_level > 0)
     {
