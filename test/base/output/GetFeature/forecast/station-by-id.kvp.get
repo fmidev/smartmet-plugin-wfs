@@ -1,0 +1,94 @@
+Global data object:
+
+   fmi_apikey = "foobar";
+   fmi_apikey_prefix = "/fmi-apikey/";
+   groups = [
+              {
+                'dataOriginTime' : "2008-08-05T06:31:00Z",
+                'featureId' : "WFS-NN2pN4lCqn3jjGLWPaD6oc5LaHmJTows0bfyy48PPpT6YemnfuqZefSFpYsufTuqaduW1x9CoSsE1UJjY.XOtSLQpx3TpozZNmdl3ZKmnbltcfQqErBPjCcGbTuyTsuHll59K2HZpySGZny79OTnWktYtmDBgxasHRry.e._lkv7.2Xl35aemHFsyxNLZl7ZdlTzwy1MzZvx4dmWtTNpvxpK7r0zOGttw.Imnn0w7seWlauhAa23Tz56d2epl8dKxt2Hcytu_Jl2V1aNPLZh238vXlv38OGG_w07umGt7hh2X.evDuyad2Htpwsrhh5Ydta3TLt4ZeWHp15ZW5z6b.WXJx65eXm_pyVzRt_LLjw8.lPph6ad.6pl59Gh007ctPpl4T8hNDpp25bW_dlrGq1IYA--",
+                'groupId' : "1-1",
+                'metadata' : {
+                               'boundingBox' : {
+                                                 'lowerLeft' : {
+                                                                 'lat' : 51.3,
+                                                                 'lon' : 6
+                                                               },
+                                                 'lowerRight' : {
+                                                                  'lat' : 51.3084759519,
+                                                                  'lon' : 33.9455134391
+                                                                },
+                                                 'upperLeft' : {
+                                                                 'lat' : 70.1814203217,
+                                                                 'lon' : -9.09870632718
+                                                               },
+                                                 'upperRight' : {
+                                                                  'lat' : 70.2,
+                                                                  'lon' : 49
+                                                                }
+                                               }
+                             },
+                'paramList' : [
+                                {
+                                  'featureId' : "WFS-NN2pN4lCqn3jjGLWPaD6oc5LaHmJTows0bfyy48PPpT6YemnfuqZefSFpYsufTuqaduW1x9CoSsE1UJjY.XOtSLQpx3TpozZNmdl3ZKmnbltcfQqErBPjCcGbTuyTsuHll59K2HZpySGZny79OTnWktYtmDBgxasHRry.e._lkv7.2Xl35aemHFsyxNLZl7ZdlTzwy1MzZvx4dmWtTNpvxpK7r0zOGttw.Imnn0w7seWlauhAa23Tz56d2epl8dKxt2Hcytu_Jl2V1aNPLZh238vXlv38OGG_w07umGt7hh2X.evDuyad2Htpwsrhh5Ydta3TLt4ZeWHp15ZW5z6b.WXJx65eXm_pyVzRt_LLjw8.lPph6ad.6pl59Gh007ctPpl4T8hNDpp25bW_dlrGq1IYA--",
+                                  'name' : "temperature"
+                                }
+                              ],
+                'phenomenonEndTime' : "2008-08-05T14:00:00Z",
+                'phenomenonStartTime' : "2008-08-05T12:00:00Z",
+                'producerName' : "pal_skandinavia",
+                'resultTime' : "2008-08-05T03:31:00Z",
+                'returnArray' : [
+                                  {
+                                    'data' : [
+                                               "14.7"
+                                             ],
+                                    'epochTime' : 1217937600,
+                                    'epochTimeStr' : "2008-08-05T12:00:00Z",
+                                    'x' : "60.17523",
+                                    'y' : "24.94459"
+                                  },
+                                  {
+                                    'data' : [
+                                               "14.7"
+                                             ],
+                                    'epochTime' : 1217941200,
+                                    'epochTimeStr' : "2008-08-05T13:00:00Z",
+                                    'x' : "60.17523",
+                                    'y' : "24.94459"
+                                  },
+                                  {
+                                    'data' : [
+                                               "15.0"
+                                             ],
+                                    'epochTime' : 1217944800,
+                                    'epochTimeStr' : "2008-08-05T14:00:00Z",
+                                    'x' : "60.17523",
+                                    'y' : "24.94459"
+                                  }
+                                ],
+                'stationList' : [
+                                  {
+                                    'country' : "Finland",
+                                    'geoid' : "-16000150",
+                                    'iso2' : "FI",
+                                    'localtz' : "Europe/Helsinki",
+                                    'name' : "Kaisaniemi",
+                                    'region' : "Helsinki",
+                                    'x' : "60.17523",
+                                    'y' : "24.94459"
+                                  }
+                                ]
+              }
+            ];
+   hostname = "opendata.fmi.fi";
+   language = "eng";
+   numMatched = 1;
+   numParam = 1;
+   numReturned = 1;
+   protocol = "http://";
+   responseTimestamp = "2012-12-12T12:12:12Z";
+   srsDim = 2;
+   srsEpochDim = 3;
+   srsEpochName = "https://xml.fmi.fi/gml/crs/compoundCRS.php?crs=4326&amp;time=unixtime";
+   srsName = "http://www.opengis.net/def/crs/EPSG/0/4326"
+ 

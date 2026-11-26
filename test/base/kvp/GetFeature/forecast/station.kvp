@@ -1,0 +1,1 @@
+request=GetFeature&storedquery_id=ForecastStationTest&fmisid=100971&begin=2008-08-05T12:00:00Z&end=2008-08-05T14:00:00Z&timestep=60&parameter=temperature

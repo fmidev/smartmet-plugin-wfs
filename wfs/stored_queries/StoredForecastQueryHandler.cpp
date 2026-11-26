@@ -286,7 +286,10 @@ void bw::StoredForecastQueryHandler::query(const StoredQuery& stored_query,
         hash["srsEpochDim"] = show_height ? 4 : 3;
 
         int sq_id = stored_query.get_query_id();
-        const char* location_params[] = {P_PLACES, P_LATLONS, P_GEOIDS, P_KEYWORD};
+        // The stations are in the geoids of the groups too: left in the feature id they
+        // would be queried twice
+        const char* location_params[] = {
+            P_PLACES, P_LATLONS, P_GEOIDS, P_KEYWORD, P_FMISIDS, P_WMOS, P_LPNNS};
 
         for (std::size_t group_id = 0; group_id < num_groups; group_id++)
         {

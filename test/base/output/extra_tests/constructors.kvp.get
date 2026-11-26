@@ -386,6 +386,14 @@
 			"stored_queries" : 
 			[
 				{
+					"name" : "ForecastStationTest",
+					"return_types" : 
+					[
+						"omso:PointTimeSeriesObservation"
+					],
+					"template" : "hash_dump.c2t"
+				},
+				{
 					"name" : "ForecastTest",
 					"return_types" : 
 					[
