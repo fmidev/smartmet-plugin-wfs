@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wfs:GetPropertyValue
+  startIndex="50"
+  valueReference="wfs:FeatureCollection/wfs:member/omso:PointTimeSeriesObservation/@gml:id"
+  service="WFS"
+  version="2.0.0"
+  xmlns:wfs="http://www.opengis.net/wfs/2.0"
+  xmlns:gml="http://www.opengis.net/gml/3.2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:avi="http://xml.fmi.fi/namespace/aviation-weather/2014/02/15"
+  xmlns:omso="http://inspire.ec.europa.eu/schemas/omso/3.0"
+  xmlns:om="http://www.opengis.net/om/2.0"
+  xmlns:xlink="http://www.w3.org/1999/xlink">
+  <wfs:Query typeNames="omso:PointTimeSeriesObservation">
+    <fes:Filter
+      xmlns:gml="http://www.opengis.net/gml/3.2"
+      xmlns:fes="http://www.opengis.net/fes/2.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+      <fes:And>
+        <fes:During>
+          <fes:ValueReference></fes:ValueReference>
+          <gml:TimePeriod gml:id="TP1">
+            <gml:begin>
+              <gml:TimeInstant gml:id="TI1">
+                <gml:timePosition>2013-08-05T08:00:00Z</gml:timePosition>
+              </gml:TimeInstant>
+            </gml:begin>
+            <gml:end>
+              <gml:TimeInstant gml:id="TI2">
+                <gml:timePosition>2013-08-05T10:00:00Z</gml:timePosition>
+              </gml:TimeInstant>
+            </gml:end>
+          </gml:TimePeriod>
+        </fes:During>
+        <fes:Or>
+        <fes:BBOX>
+          <fes:ValueReference></fes:ValueReference>
+          <gml:Envelope srsName="urn:ogc:def:crs:EPSG::4326">
+            <gml:lowerCorner>24.90 60.15</gml:lowerCorner>
+            <gml:upperCorner>25.00 60.25</gml:upperCorner>
+          </gml:Envelope>
+        </fes:BBOX>
+        <fes:BBOX>
+          <fes:ValueReference></fes:ValueReference>
+          <gml:Envelope srsName="urn:ogc:def:crs:EPSG::4326">
+            <gml:lowerCorner>24.90 60.30</gml:lowerCorner>
+            <gml:upperCorner>25.10 60.40</gml:upperCorner>
+          </gml:Envelope>
+        </fes:BBOX>
+        </fes:Or>
+      </fes:And>
+    </fes:Filter>
+  </wfs:Query>
+</wfs:GetPropertyValue>

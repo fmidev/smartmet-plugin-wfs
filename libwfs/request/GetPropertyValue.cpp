@@ -366,6 +366,11 @@ void GetPropertyValue::append_members(const std::shared_ptr<xercesc::DOMDocument
     int last = 0;
     calculate_loop_limits(max_members, start_index, xpath_snapshot.size(), first, last);
 
+    // The start index counts the members of all responses: the members of this response
+    // before it are skipped, and the rest of the start index applies to the next responses
+    if (start_index)
+      start_index = std::max(0, *start_index - static_cast<int>(xpath_snapshot.size()));
+
     for (int i = first; i <= last; i++)
     {
       DOMNode* result_node = xpath_snapshot.get_item(i);
@@ -393,7 +398,6 @@ void GetPropertyValue::append_members(const std::shared_ptr<xercesc::DOMDocument
       }
 
       cumulative_num_returned++;
-      decrease(start_index);
       decrease(max_members);
     }
   }
