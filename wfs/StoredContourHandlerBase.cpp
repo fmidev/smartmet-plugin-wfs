@@ -877,7 +877,7 @@ void bw::StoredContourQueryHandler::query_gridEngine(const StoredQuery& stored_q
     if (requested_origintime)
     {
       std::string originTime = to_iso_string(*requested_origintime);
-      attributeList.addAttribute("originTime", originTime);
+      attributeList.addAttribute("analysisTime", originTime);
     }
 
     Engine::Grid::ParameterDetails_vec parameters;
