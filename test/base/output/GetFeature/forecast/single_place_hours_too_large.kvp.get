@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExceptionReport xmlns="http://www.opengis.net/ows/1.1"
+		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.opengis.net/ows/1.1 http://schemas.opengis.net/ows/1.1.0/owsExceptionReport.xsd"
+  version="2.0.0" xml:lang="eng">
+
+
+  <Exception exceptionCode="OperationParsingFailed">
+    <ExceptionText>Invalid hour value!</ExceptionText>
+    <ExceptionText>URI: /wfs?begin=2008-08-05T12%3A00%3A00Z&amp;end=2008-08-07T00%3A00%3A00Z&amp;hours=4294967308&amp;parameter=temperature&amp;place=Helsinki&amp;request=GetFeature&amp;storedquery_id=ForecastTest</ExceptionText>
+    
+  </Exception>
+
+</ExceptionReport>

@@ -87,7 +87,7 @@ bw::SupportsTimeParameters::~SupportsTimeParameters() = default;
 namespace
 {
 // Use the given fixed hours
-void add_fixed_hours(TS::TimeSeriesGeneratorOptions& options, const std::vector<unsigned>& hours)
+void add_fixed_hours(TS::TimeSeriesGeneratorOptions& options, const std::vector<uint64_t>& hours)
 {
   options.mode = TS::TimeSeriesGeneratorOptions::FixedTimes;
   for (int64_t hour : hours)
@@ -107,13 +107,13 @@ void add_fixed_hours(TS::TimeSeriesGeneratorOptions& options, const std::vector<
 }
 
 // Use the given fixed times (HHMM)
-void add_fixed_times(TS::TimeSeriesGeneratorOptions& options, const std::vector<unsigned>& times)
+void add_fixed_times(TS::TimeSeriesGeneratorOptions& options, const std::vector<uint64_t>& times)
 {
   options.mode = TS::TimeSeriesGeneratorOptions::FixedTimes;
   for (int64_t tm : times)
   {
-    int h = tm / 100;
-    int m = tm % 100;
+    int64_t h = tm / 100;
+    int64_t m = tm % 100;
     if ((h >= 0) and (h <= 23) and (m >= 0) and (m <= 59))
     {
       options.timeList.insert(tm);
@@ -204,12 +204,12 @@ bw::SupportsTimeParameters::get_time_generator_options(const RequestParameterMap
     options->endTimeUTC = true;
     options->startTimeUTC = true;
 
-    std::vector<unsigned> hours;
+    std::vector<uint64_t> hours;
     param.get<uint64_t>(P_HOURS, std::back_inserter(hours));
     if (not hours.empty())
       add_fixed_hours(*options, hours);
 
-    std::vector<unsigned> times;
+    std::vector<uint64_t> times;
     param.get<uint64_t>(P_TIMES, std::back_inserter(times));
     if (not times.empty())
       add_fixed_times(*options, times);
