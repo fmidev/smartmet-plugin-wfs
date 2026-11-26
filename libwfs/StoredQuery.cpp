@@ -235,6 +235,10 @@ std::shared_ptr<bw::StoredQuery> bw::StoredQuery::create_from_feature_id(
     query->orig_params = param_map;
     query->handler = sq_map.get_handler_by_name(query_id);
 
+    // The decoded parameters are used as such by the handler, so they must pass the
+    // same limits as the parameters of an ordinary request would
+    query->handler->check_processed_params(*param_map);
+
     query->language = orig_query.language;
     query->debug_format = orig_query.debug_format;
 

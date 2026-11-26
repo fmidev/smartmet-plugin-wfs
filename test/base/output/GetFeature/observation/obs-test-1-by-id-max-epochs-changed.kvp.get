@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExceptionReport xmlns="http://www.opengis.net/ows/1.1"
+		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.opengis.net/ows/1.1 http://schemas.opengis.net/ows/1.1.0/owsExceptionReport.xsd"
+  version="2.0.0">
+
+
+  <Exception exceptionCode="InvalidParameterValue">
+    <ExceptionText>Invalid value of the parameter &apos;maxEpochs&apos;: the value differs from the configured one</ExceptionText>
+    <ExceptionText>URI: /wfs?id=WFS-tJqJW4.V7_q8fcFkP_YL_8zsBw6JTowp0_FzqZefRpYsufTuqaduW179CoSsEnhjY.XOtSLQpx3TpozZNmdl3ZKmnblte_QqErBLHCZ2bbp56cnOsxiwYOW7F0a8vnvv5ZL._tl5d.WnphxbMsTM2YemXn0iZmzfjw7MtambTfjSV3XpmcNbbh8RNPPph3Y8tK1dCA0tuHxF4b8ejnODLD43tuXpl30MPLDty9MvLnWN0ZbWtt08.endnqZfHSsbdh3Nrd12z81Pph6ad.7nOE1uPXDs09PMndm3xNbn0w9NO_dU88MtaG_hl3ZMPTC3OfTfyy5OPXLy839OSs6fi51MvPo0Omnblp9MvCfkJodNO3La37stY1WpDA--&amp;request=GetFeature&amp;storedquery_id=urn%3Aogc%3Adef%3Aquery%3AOGC-WFS%3A%3AgetFeatureById</ExceptionText>
+    
+  </Exception>
+
+</ExceptionReport>

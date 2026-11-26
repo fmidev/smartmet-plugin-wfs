@@ -2,6 +2,7 @@
 #include "ArrayParameterTemplate.h"
 #include "HandlerFactorySummary.h"
 #include "ScalarParameterTemplate.h"
+#include "WfsException.h"
 #include <boost/bind/bind.hpp>
 #include <macgyver/DateTime.h>
 #include <macgyver/DistanceParser.h>
@@ -263,6 +264,145 @@ std::shared_ptr<bw::RequestParameterMap> StoredQueryParamRegistry::resolve_handl
     }
 
     return result;
+  }
+  catch (...)
+  {
+    throw Fmi::Exception::Trace(BCP, "Operation failed!");
+  }
+}
+
+namespace
+{
+// Whether a value taken from the request could have been given by the template item
+bool item_allows(const bw::ParameterTemplateItem& item,
+                 const Value& value,
+                 const bw::StoredQueryConfig& config)
+{
+  if (!item.param_ref)
+    return item.absent;  // Not configured: nothing to compare with
+
+  const auto* desc = config.get_param_desc(*item.param_ref);
+  if (desc == nullptr)
+    return true;  // A named parameter of the configuration, not a request parameter
+
+  try
+  {
+    desc->param_def.convValue(value).check_limits(desc->lower_limit, desc->upper_limit);
+    return true;
+  }
+  catch (...)
+  {
+    return false;
+  }
+}
+
+[[noreturn]] void throw_bad_handler_parameter(const std::string& name, const std::string& reason)
+{
+  Fmi::Exception exception(BCP, "Invalid value of the parameter '" + name + "': " + reason);
+  exception.addParameter(WFS_EXCEPTION_CODE, WFS_INVALID_PARAMETER_VALUE);
+  throw exception.disableStackTrace();
+}
+}  // namespace
+
+void StoredQueryParamRegistry::check_handler_parameters(
+    const bw::RequestParameterMap& params, const SupportsExtraHandlerParams* extra_params) const
+{
+  try
+  {
+    const auto& config = *get_config();
+    const bool case_sensitive = config.use_case_sensitive_params();
+    const bw::RequestParameterMap no_request(case_sensitive);
+
+    for (const auto& map_item : param_map)
+    {
+      const std::string& name = map_item.first;
+      const auto& item_ref = *map_item.second;
+      const int type_ind = supported_type_names.at(item_ref.type_name);
+      const std::vector<Value> values = params.get_values(name);
+
+      // The handlers leave parameters out of the feature IDs they create, for example the
+      // location parameters when the ID is for a single station
+      if (values.empty())
+        continue;
+
+      if (typeid(item_ref) == typeid(ScalarParameterRec))
+      {
+        const auto& rec = dynamic_cast<const ScalarParameterRec&>(item_ref);
+        const auto& item = rec.param_def->get_item();
+        if (values.size() > 1)
+          throw_bad_handler_parameter(name, "a single value expected");
+
+        if (item.plain_text)
+        {
+          // A value given by the configuration alone must be the configured one. Times are
+          // not compared, since they may be relative to the current time. The handlers may
+          // narrow a count down (but not to zero), for example to one station in the ID of a
+          // station.
+          if (type_ind == P_TIME)
+            continue;
+
+          bw::RequestParameterMap expected(case_sensitive);
+          add_scalar_value(
+              expected, name, type_ind, rec.param_def->get_value(no_request, extra_params));
+          bw::RequestParameterMap actual(case_sensitive);
+          try
+          {
+            add_scalar_value(actual, name, type_ind, values.front());
+          }
+          catch (...)
+          {
+            throw_bad_handler_parameter(name, "the value is of a wrong type");
+          }
+
+          const Value configured = expected.get_values(name).at(0);
+          const Value given = actual.get_values(name).at(0);
+          const bool narrowed = (type_ind == P_UINT && given.get_uint() >= 1 &&
+                                 given.get_uint() <= configured.get_uint());
+          if (!(given == configured) && !narrowed)
+            throw_bad_handler_parameter(name, "the value differs from the configured one");
+        }
+        else if (!item_allows(item, values.front(), config))
+        {
+          throw_bad_handler_parameter(
+              name,
+              "the value '" + values.front().to_string() +
+                  "' is not allowed by the stored query parameter");
+        }
+      }
+      else
+      {
+        const auto& rec = dynamic_cast<const ArrayParameterRec&>(item_ref);
+        check_value_count(name, values.size(), rec.min_size, rec.max_size, rec.step);
+
+        // Values from the request must be within the limits of the stored query parameters.
+        // Arrays given by the configuration alone are replaced by the handlers, for example
+        // with the station found, so only their sizes are checked.
+        const auto& items = rec.param_def->get_items();
+        const bool from_request = std::any_of(items.begin(),
+                                              items.end(),
+                                              [](const ParameterTemplateItem& item)
+                                              { return !!item.param_ref; });
+        if (!from_request)
+          continue;
+
+        for (const Value& value : values)
+        {
+          const bool allowed = std::any_of(
+              items.begin(),
+              items.end(),
+              [&](const ParameterTemplateItem& item)
+              {
+                if (item.plain_text)
+                  return value.to_string() == item.plain_text->to_string();
+                return item_allows(item, value, config);
+              });
+          if (!allowed)
+            throw_bad_handler_parameter(name,
+                                        "the value '" + value.to_string() +
+                                            "' is not allowed by the stored query parameters");
+        }
+      }
+    }
   }
   catch (...)
   {

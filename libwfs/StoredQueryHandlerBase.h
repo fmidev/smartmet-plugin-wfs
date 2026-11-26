@@ -124,6 +124,15 @@ class StoredQueryHandlerBase : virtual protected SupportsExtraHandlerParams,
   std::shared_ptr<const StoredQueryConfig> get_config() const { return config; }
   const StoredQueryMap& get_stored_query_map() const;
 
+  /**
+   *   @brief Check processed parameters which did not come from process_params, such as
+   *          the ones decoded from a feature ID, against the configuration
+   */
+  void check_processed_params(const RequestParameterMap& params) const
+  {
+    StoredQueryParamRegistry::check_handler_parameters(params, this);
+  }
+
   bool is_hidden() const { return hidden; }
   std::set<std::string> get_handler_param_names() const
   {

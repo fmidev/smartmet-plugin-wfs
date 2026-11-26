@@ -67,6 +67,17 @@ class StoredQueryParamRegistry : public StoredQueryConfig::Wrapper
   std::shared_ptr<RequestParameterMap> resolve_handler_parameters(
       const RequestParameterMap& src, const SupportsExtraHandlerParams* extra_params = nullptr) const;
 
+  /**
+   *   @brief Check handler parameters which were not resolved here, such as the ones
+   *          decoded from a feature ID, against the configuration
+   *
+   *   Parameters set by the configuration alone must have the configured values, values
+   *   taken from stored query parameters must be within the limits of those, and arrays
+   *   must have an allowed number of values. Throws when a parameter is not acceptable.
+   */
+  void check_handler_parameters(const RequestParameterMap& params,
+                                const SupportsExtraHandlerParams* extra_params = nullptr) const;
+
   std::set<std::string> get_param_names() const;
 
   std::map<std::string, HandlerFactorySummary::ParamInfo> get_param_info() const;
