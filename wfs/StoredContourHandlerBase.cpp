@@ -27,6 +27,7 @@
 #include <grid-files/common/ImagePaint.h>
 #include <grid-files/common/Typedefs.h>
 #include <grid-files/grid/Typedefs.h>
+#include <macgyver/Cancellation.h>
 #include <macgyver/Exception.h>
 #include <macgyver/Hash.h>
 #include <macgyver/LocalDateTime.h>
@@ -443,6 +444,8 @@ bw::ContourQueryResultSet bw::StoredContourQueryHandler::getContours_qEngine(
 
     for (const auto& timestep : queryParameter.tlist)
     {
+      Fmi::check_cancelled();
+
       Fmi::DateTime utctime(timestep.utc_time());
 
       SmartMet::Engine::Contour::Options options(getContourEngineOptions(utctime, queryParameter));
@@ -490,6 +493,7 @@ bw::ContourQueryResultSet bw::StoredContourQueryHandler::getContours_qEngine(
       }
       catch (const std::exception&)
       {
+        Fmi::rethrow_if_cancelled();
         continue;
       }
 #ifdef MYDEBUG
@@ -627,6 +631,8 @@ bw::ContourQueryResultSet bw::StoredContourQueryHandler::getContours_gridEngine(
     {
       for (auto val = param->mValueList.begin(); val != param->mValueList.end(); ++val)
       {
+        Fmi::check_cancelled();
+
         std::vector<OGRGeometryPtr> geoms;
         Fmi::DateTime utcTime = Fmi::date_time::from_time_t((*val)->mForecastTimeUTC);
         // Fmi::DateTime utcTime = Fmi::TimeParser::parse_iso((*val)->mForecastTime);
@@ -1246,6 +1252,8 @@ void bw::StoredContourQueryHandler::parseQueryResults(
     unsigned int wfs_member_index = 0;
     for (const ContourQueryResultPtr& result_item : query_results)
     {
+      Fmi::check_cancelled();
+
       // iterate timesteps
       for (auto& area_geom : result_item->area_geoms)
       {

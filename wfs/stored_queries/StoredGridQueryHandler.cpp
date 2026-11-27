@@ -25,6 +25,7 @@
 #include <engines/querydata/ParameterOptions.h>
 #include <engines/querydata/Producer.h>
 #include <engines/querydata/Q.h>
+#include <macgyver/Cancellation.h>
 #include <macgyver/DateTime.h>
 #include <macgyver/Exception.h>
 #include <macgyver/LocalDateTime.h>
@@ -1106,6 +1107,8 @@ StoredGridQueryHandler::Result StoredGridQueryHandler::extract_forecast(
 
         for (const Parameter& param : query.data_params)
         {
+          Fmi::check_cancelled();
+
           // Get the metadata infos if not already in the vector
           add_param_info(theResult.paramInfos, param);
 
@@ -1312,6 +1315,8 @@ void StoredGridQueryHandler::query(const StoredQuery& stored_query,
 
         for (auto& param : leveldata)
         {
+          Fmi::check_cancelled();
+
           auto paramName = query.result.paramInfos[paramIndex].first;
           auto paramNumber = query.result.paramInfos[paramIndex].second;
 

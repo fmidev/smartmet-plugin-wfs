@@ -22,6 +22,7 @@
 #include <boost/format.hpp>
 #include <boost/lambda/lambda.hpp>
 #include <json/json.h>
+#include <macgyver/Cancellation.h>
 #include <macgyver/DateTime.h>
 #include <macgyver/Exception.h>
 #include <macgyver/StringConversion.h>
@@ -873,7 +874,8 @@ void PluginImpl::realRequestHandler(SmartMet::Spine::Reactor& /* theReactor */,
     }
     catch (...)
     {
-      // Catching all exceptions
+      // Catching all exceptions except a cancellation, the server replaces the response
+      Fmi::rethrow_if_cancelled();
 
       Fmi::Exception exception(BCP, "Request processing exception!", nullptr);
       exception.addParameter("URI", theRequest.getURI());

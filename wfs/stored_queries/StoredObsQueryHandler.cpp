@@ -17,6 +17,7 @@
 #include <engines/observation/Keywords.h>
 #include <engines/observation/Settings.h>
 #include <engines/observation/StationSettings.h>
+#include <macgyver/Cancellation.h>
 #include <macgyver/DateTime.h>
 #include <macgyver/Exception.h>
 #include <macgyver/StringConversion.h>
@@ -440,6 +441,7 @@ SmartMet::Spine::LocationPtr StoredObsQueryHandler::find_geoid_location(
   }
   catch (...)
   {
+    Fmi::rethrow_if_cancelled();
     (void)Fmi::Exception::Trace(BCP, "Ignore exceptions here");
   }
   return geoLoc;
@@ -872,6 +874,8 @@ void StoredObsQueryHandler::query(const StoredQuery& query,
 
         for (int group_id = 0; group_id < num_groups; group_id++)
         {
+          Fmi::check_cancelled();
+
           CTPP::CDT& group = hash["groups"][group_id];
           set_group_info(group, ctx, group_map.at(group_id), crs, support_quality_info);
 

@@ -25,6 +25,7 @@
 #include <engines/observation/MastQueryParams.h>
 #include <engines/observation/QueryResult.h>
 #include <locus/QueryOptions.h>
+#include <macgyver/Cancellation.h>
 #include <macgyver/DateTime.h>
 #include <macgyver/Exception.h>
 #include <macgyver/StringConversion.h>
@@ -32,6 +33,7 @@
 #include <spine/Location.h>
 #include <any>
 #include <cstdint>
+#include <exception>
 #include <future>
 #include <iostream>
 #include <iterator>
@@ -310,6 +312,10 @@ void bw::StoredEnvMonitoringFacilityQueryHandler::query(const StoredQuery &query
     StationDataMap validStations;
     getValidStations(validStationsQuery, validStations, params);
 
+    // The queries below run in threads of their own. The cancellation token of the request is
+    // made current in them, so that their queries stop when the request is cancelled.
+    const auto token = Fmi::current_cancellation_token();
+
     // Get capability data from obsengine.
     StationCapabilityMap stationCapabilityMap;
     std::future<void> fObservingCapability;
@@ -317,7 +323,8 @@ void bw::StoredEnvMonitoringFacilityQueryHandler::query(const StoredQuery &query
     if (showObservingCapability) {
       fObservingCapability =
 	std::async(std::launch::async,
-		   [this, &scQuery, &stationCapabilityMap, &params, &validStations]() {
+		   [this, token, &scQuery, &stationCapabilityMap, &params, &validStations]() {
+		     Fmi::CancellationScope scope(token);
 		     getStationCapabilities(scQuery, stationCapabilityMap, params, validStations);
 		   });
     }
@@ -327,7 +334,8 @@ void bw::StoredEnvMonitoringFacilityQueryHandler::query(const StoredQuery &query
     bo::MastQuery sgQuery;
     std::future<void> fStationGroupData =
       std::async(std::launch::async,
-		 [this, &sgQuery, &language, &stationGroupMap, &params, &validStations]() {
+		 [this, token, &sgQuery, &language, &stationGroupMap, &params, &validStations]() {
+		   Fmi::CancellationScope scope(token);
 		   getStationGroupData(language, sgQuery, stationGroupMap, params, validStations);
 		 });
 
@@ -336,15 +344,39 @@ void bw::StoredEnvMonitoringFacilityQueryHandler::query(const StoredQuery &query
     bo::MastQuery emfQuery;
     std::future<void> fNetworkMembershipMap =
       std::async(std::launch::async,
-		 [this, &emfQuery, &language, &networkMemberShipMap, &params, &validStations]() {
+		 [this, token, &emfQuery, &language, &networkMemberShipMap, &params, &validStations]() {
+		   Fmi::CancellationScope scope(token);
 		   getStationNetworkMembershipData(language, emfQuery, networkMemberShipMap, params, validStations);
 		 });
 
+    // Wait for all of the queries, they use the variables above. Other failures are ignored as
+    // before, a cancellation is passed on once all of them have finished.
+    std::exception_ptr cancelled;
+    const auto finish = [&cancelled](std::future<void>& theFuture)
+    {
+      try
+      {
+        theFuture.get();
+      }
+      catch (...)
+      {
+        try
+        {
+          Fmi::rethrow_if_cancelled();
+        }
+        catch (...)
+        {
+          cancelled = std::current_exception();
+        }
+      }
+    };
     if (showObservingCapability) {
-      fObservingCapability.wait();
+      finish(fObservingCapability);
     }
-    fStationGroupData.wait();
-    fNetworkMembershipMap.wait();
+    finish(fStationGroupData);
+    finish(fNetworkMembershipMap);
+    if (cancelled)
+      std::rethrow_exception(cancelled);
 
     CTPP::CDT hash;
     params.dump_params(hash["query_parameters"]);
@@ -628,6 +660,7 @@ void bw::StoredEnvMonitoringFacilityQueryHandler::getValidStations(
     }
     catch (...)
     {
+      Fmi::rethrow_if_cancelled();
       (void) Fmi::Exception::Trace(BCP, "Ignore exceptions here");
       return;
     }
