@@ -421,6 +421,10 @@ void bw::AdHocQuery::create_bbox_query_from_kvp(
         if (query->debug_format)
           feature_id.add_param("debugFormat", 1);
 
+        const std::string cache_key_qualifier =
+            query->handler->get_cache_key_qualifier(*query->params);
+        if (!cache_key_qualifier.empty())
+          feature_id.add_param("cacheKeyQualifier", cache_key_qualifier);
         query->cache_key = feature_id.get_id();
 
         queries.push_back(query);
@@ -761,6 +765,10 @@ void bw::AdHocQuery::process_parms(const std::string& language,
       if (query->debug_format)
         feature_id.add_param("debugFormat", 1);
 
+      const std::string cache_key_qualifier =
+          query->handler->get_cache_key_qualifier(*query->params);
+      if (!cache_key_qualifier.empty())
+        feature_id.add_param("cacheKeyQualifier", cache_key_qualifier);
       query->cache_key = feature_id.get_id();
       query->set_stale_seconds(query->handler->get_config()->get_expires_seconds());
     }

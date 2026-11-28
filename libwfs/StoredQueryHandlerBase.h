@@ -113,8 +113,9 @@ class StoredQueryHandlerBase : virtual protected SupportsExtraHandlerParams,
    *   value that changes whenever the underlying data changes; the value is
    *   folded into the cache key so the cache is invalidated automatically.
    *
-   *   The default (base class) implementation returns an empty string, which
-   *   leaves the cache key unchanged.
+   *   The default (base class) implementation returns the current time divided
+   *   into periods of expiresSeconds (empty if it is 0), so that a response
+   *   without a data version is cached for at most that long.
    *
    *   @param params The processed stored query parameters
    */

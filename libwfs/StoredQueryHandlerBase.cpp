@@ -11,6 +11,7 @@
 #include <spine/Convenience.h>
 #include <algorithm>
 #include <cmath>
+#include <ctime>
 #include <filesystem>
 #include <iostream>
 #include <sstream>
@@ -161,7 +162,13 @@ bool StoredQueryHandlerBase::redirect(const StoredQuery& query,
 std::string StoredQueryHandlerBase::get_cache_key_qualifier(const RequestParameterMap& params) const
 {
   (void)params;
-  return {};
+
+  // No data version known: the cached response is used at most for expiresSeconds, the time
+  // the Expires header of the response promises, so that it cannot outlive new data for long
+  const int seconds = (config ? config->get_expires_seconds() : 0);
+  if (seconds <= 0)
+    return {};
+  return "t" + std::to_string(std::time(nullptr) / seconds);
 }
 
 const StoredQueryMap& StoredQueryHandlerBase::get_stored_query_map() const
