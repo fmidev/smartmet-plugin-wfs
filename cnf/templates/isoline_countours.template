@@ -44,7 +44,7 @@
       </om:NamedValue>
     </om:parameter>
     <om:observedProperty
-        xlink:href="<TMPL_var protocol><TMPL_var hostname><TMPL_var fmi_apikey_prefix><TMPL_var fmi_apikey>/meta?observableProperty=forecast&amp;param=<TMPL_var wfs_member.result.name>&amp;language=<TMPL_var language>"/>
+        xlink:href="<TMPL_var protocol><TMPL_var hostname><TMPL_var fmi_apikey_prefix><TMPL_var fmi_apikey>/meta?observableProperty=forecast&amp;param=<TMPL_var XMLESCAPE(wfs_member.result.name)>&amp;language=<TMPL_var language>"/>
     <om:featureOfInterest>
       <sams:SF_SpatialSamplingFeature gml:id="<TMPL_var CONCAT("spatial-sampling-feature-wfs-member-",wfs_member.__index__ + 1)>">
       <sam:sampledFeature/>
@@ -62,7 +62,7 @@
 </om:featureOfInterest>
   <om:result>
     <TMPL_if (size(wfs_member.result.isolines) gt 0)>
-      <fmicov:phenomenonIsoline dateTime="<TMPL_var wfs_member.result.timestamp>" parameter="<TMPL_var wfs_member.result.name>"<TMPL_if DEFINED(wfs_member.result.unit)> unit="<TMPL_var wfs_member.result.unit>"</TMPL_if> value="<TMPL_var wfs_member.result.isovalue>"
+      <fmicov:phenomenonIsoline dateTime="<TMPL_var wfs_member.result.timestamp>" parameter="<TMPL_var XMLESCAPE(wfs_member.result.name)>"<TMPL_if DEFINED(wfs_member.result.unit)> unit="<TMPL_var XMLESCAPE(wfs_member.result.unit)>"</TMPL_if> value="<TMPL_var wfs_member.result.isovalue>"
       gml:id="<TMPL_var CONCAT("fmicov-phenomenon-isoline-wfs-member-",wfs_member.__index__ + 1,"-",wfs_member.result.name)>" srsDimension="2" srsName="<TMPL_var proj_uri>">
       <TMPL_foreach wfs_member.result.isolines as isoline>
 	<gml:geometryMember>

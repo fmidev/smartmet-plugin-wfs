@@ -1,5 +1,5 @@
   <om:result>
-                    <wml2:MeasurementTimeseries gml:id="obs-obs-<TMPL_var group.groupId>-<TMPL_var obsParam.name>">                        <TMPL_foreach group.obsReturnArray as row> <TMPL_foreach row.data as dataIt><TMPL_if (dataIt.__index__ == obsParam.__index__)>
+                    <wml2:MeasurementTimeseries gml:id="obs-obs-<TMPL_var group.groupId>-<TMPL_var XMLESCAPE(obsParam.name)>">                        <TMPL_foreach group.obsReturnArray as row> <TMPL_foreach row.data as dataIt><TMPL_if (dataIt.__index__ == obsParam.__index__)>
                         <wml2:point>
                             <wml2:MeasurementTVP> 
                                       <wml2:time><TMPL_var row.epochTimeStr></wml2:time>

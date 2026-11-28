@@ -1,1 +1,1 @@
-xlink:href="http://xml.fmi.fi/inspire/process/<TMPL_var query_parameters.stationType[0]>"
+xlink:href="http://xml.fmi.fi/inspire/process/<TMPL_var XMLESCAPE(query_parameters.stationType[0])>"

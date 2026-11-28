@@ -20,7 +20,7 @@
           </gml:coverageFunction>
           <gmlcov:rangeType>
             <swe:DataRecord>
-              <TMPL_foreach paramList as param><swe:field name="<TMPL_var param.name>" <TMPL_include "link_observable_property.template">/>
+              <TMPL_foreach paramList as param><swe:field name="<TMPL_var XMLESCAPE(param.name)>" <TMPL_include "link_observable_property.template">/>
               </TMPL_foreach></swe:DataRecord>
           </gmlcov:rangeType>
         </gmlcov:MultiPointCoverage>

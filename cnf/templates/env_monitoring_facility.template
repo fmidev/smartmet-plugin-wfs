@@ -17,7 +17,7 @@
   <wfs:member>
     <ef:EnvironmentalMonitoringFacility gml:id="<TMPL_var station.featureId>">
       <gml:identifier codeSpace="<TMPL_var authorityDomain>/namespace/stationcode/fmisid"><TMPL_var station.fmisid></gml:identifier><TMPL_if DEFINED(station.name)>
-      <gml:name codeSpace="<TMPL_var authorityDomain>/namespace/locationcode/name"><TMPL_var station.name></gml:name></TMPL_if><TMPL_if DEFINED(station.lpnn)>
+      <gml:name codeSpace="<TMPL_var authorityDomain>/namespace/locationcode/name"><TMPL_var XMLESCAPE(station.name)></gml:name></TMPL_if><TMPL_if DEFINED(station.lpnn)>
       <gml:name codeSpace="<TMPL_var authorityDomain>/namespace/locationcode/lpnn"><TMPL_var station.lpnn></gml:name></TMPL_if><TMPL_if DEFINED(station.geoid)>
       <gml:name codeSpace="<TMPL_var authorityDomain>/namespace/locationcode/geoid"><TMPL_var station.geoid></gml:name></TMPL_if><TMPL_if DEFINED(station.wmo)>
       <gml:name codeSpace="<TMPL_var authorityDomain>/namespace/locationcode/wmo"><TMPL_var station.wmo></gml:name></TMPL_if><TMPL_if DEFINED(station.livi)>
@@ -31,15 +31,15 @@
       <gml:name codeSpace="<TMPL_var authorityDomain>/namespace/locationcode/image"><TMPL_var station.image></gml:name></TMPL_if><TMPL_if DEFINED(station.region)>
       <gml:name codeSpace="<TMPL_var authorityDomain>/namespace/location/region"><TMPL_var station.region></gml:name></TMPL_if><TMPL_if DEFINED(station.country)>
       <gml:name codeSpace="<TMPL_var authorityDomain>/namespace/location/country"><TMPL_var station.country></gml:name></TMPL_if><TMPL_if DEFINED(station.description)>
-      <gml:description><TMPL_var station.description></gml:description></TMPL_if><TMPL_if DEFINED(station.additionalDescription)>
-      <gml:additionalDescription><TMPL_var station.additionalDescription></gml:additionalDescription></TMPL_if>
+      <gml:description><TMPL_var XMLESCAPE(station.description)></gml:description></TMPL_if><TMPL_if DEFINED(station.additionalDescription)>
+      <gml:additionalDescription><TMPL_var XMLESCAPE(station.additionalDescription)></gml:additionalDescription></TMPL_if>
       <ef:inspireId>
         <ins_base:Identifier>
           <ins_base:localId><TMPL_var station.fmisid></ins_base:localId>
           <ins_base:namespace><TMPL_if DEFINED(station.inspireNamespace)><TMPL_var station.inspireNamespace><TMPL_else>fi.fmi.station.id</TMPL_if></ins_base:namespace>
         </ins_base:Identifier>
       </ef:inspireId>
-      <ef:name<TMPL_if DEFINED(station.name)>><TMPL_var station.name></ef:name><TMPL_else> xsi:nil="true" nilReason="missing" /></TMPL_if>
+      <ef:name<TMPL_if DEFINED(station.name)>><TMPL_var XMLESCAPE(station.name)></ef:name><TMPL_else> xsi:nil="true" nilReason="missing" /></TMPL_if>
       <TMPL_if DEFINED(station.mediaMonitored)><TMPL_foreach station.mediaMonitored AS media>
       <ef:mediaMonitored xlink:href="https://inspire.ec.europa.eu/codeList/MediaValue/<TMPL_var media>" xlink:title="<TMPL_var media>"/></TMPL_foreach><TMPL_else><ef:mediaMonitored xlink:href="" nilReason="missing"/></TMPL_if><TMPL_comment>
       <ef:onlineResource><TMPL_if station.onlineResource><TMPL_var station.onlineResource><TMPL_else>http://ilmatieteenlaitos.fi/havaintoasemat/</TMPL_if></ef:onlineResource></TMPL_comment><TMPL_if station.observingCapabilities><TMPL_foreach station.observingCapabilities AS capability>
@@ -55,7 +55,7 @@
           <ef:processType <TMPL_if DEFINED(capability.processType)>xlink:href="https://inspire.ec.europa.eu/codeList/ProcessTypeValue/<TMPL_var capability.processType>"<TMPL_else>xsi:nil="true" nilReason="missing"</TMPL_if> />
           <ef:resultNature <TMPL_if DEFINED(capability.resultNature)> xlink:href="https://inspire.ec.europa.eu/codeList/ResultNatureValue/<TMPL_var capability.resultNature>"<TMPL_else>xsi:nil="true" nilReason="missing"</TMPL_if> />
           <ef:procedure xlink:href="<TMPL_if DEFINED(capability.processType)><TMPL_var authorityDomain>/inspire/process/sensor-assembly?processType=<TMPL_var capability.processType>&amp;stationId=<TMPL_var station.fmisid>&amp;since=<TMPL_var capability.beginPosition>&amp;"<TMPL_else>" nilReason="missing"</TMPL_if> />
-          <ef:observedProperty xlink:title="<TMPL_var capability.measurandName>" xlink:href="<TMPL_var protocol><TMPL_var hostname><TMPL_var fmi_apikey_prefix><TMPL_var fmi_apikey>/meta?observableProperty=observation&amp;param=<TMPL_var capability.measurandCode><TMPL_if DEFINED(capability.measurandAggregatePeriod)>_<TMPL_var capability.measurandAggregatePeriod><TMPL_if DEFINED(capability.measurandAggregateFunction)>_<TMPL_var capability.measurandAggregateFunction></TMPL_if></TMPL_if>&amp;language=<TMPL_var language>&amp;"/>
+          <ef:observedProperty xlink:title="<TMPL_var XMLESCAPE(capability.measurandName)>" xlink:href="<TMPL_var protocol><TMPL_var hostname><TMPL_var fmi_apikey_prefix><TMPL_var fmi_apikey>/meta?observableProperty=observation&amp;param=<TMPL_var capability.measurandCode><TMPL_if DEFINED(capability.measurandAggregatePeriod)>_<TMPL_var capability.measurandAggregatePeriod><TMPL_if DEFINED(capability.measurandAggregateFunction)>_<TMPL_var capability.measurandAggregateFunction></TMPL_if></TMPL_if>&amp;language=<TMPL_var language>&amp;"/>
         </ef:ObservingCapability>
       </ef:observingCapability></TMPL_foreach></TMPL_if><TMPL_if station.involvedInList><TMPL_foreach station.involvedInList AS involvedIn>
       <ef:involvedIn>
@@ -100,7 +100,7 @@
           </ef:activityTime>
         </ef:OperationalActivityPeriod>
       </ef:operationalActivityPeriod></TMPL_foreach><TMPL_else><ef:operationalActivityPeriod/></TMPL_if><TMPL_if DEFINED(station.networks)><TMPL_foreach station.networks AS network>
-      <ef:belongsTo xlink:title="<TMPL_var network.name>" xlink:href="<TMPL_var protocol><TMPL_var hostname><TMPL_var fmi_apikey_prefix><TMPL_var fmi_apikey>/wfs<TMPL_if language>/<TMPL_var language></TMPL_if>?request=getFeature&amp;storedquery_id=fmi::ef::networks&amp;networkid=<TMPL_var network.id>&amp;"/></TMPL_foreach></TMPL_if>
+      <ef:belongsTo xlink:title="<TMPL_var XMLESCAPE(network.name)>" xlink:href="<TMPL_var protocol><TMPL_var hostname><TMPL_var fmi_apikey_prefix><TMPL_var fmi_apikey>/wfs<TMPL_if language>/<TMPL_var language></TMPL_if>?request=getFeature&amp;storedquery_id=fmi::ef::networks&amp;networkid=<TMPL_var network.id>&amp;"/></TMPL_foreach></TMPL_if>
     </ef:EnvironmentalMonitoringFacility>
   </wfs:member></TMPL_foreach></TMPL_if></TMPL_if>
 </wfs:FeatureCollection>

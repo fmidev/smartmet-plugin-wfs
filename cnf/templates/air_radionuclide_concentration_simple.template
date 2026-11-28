@@ -14,7 +14,7 @@
                       </gml:Point>
                     </BsWfs:Location>
                 <BsWfs:Time><TMPL_var group.obsPhenomenonEndTime></BsWfs:Time>
-                <BsWfs:ParameterName><TMPL_var data.nuclideCode></BsWfs:ParameterName>
+                <BsWfs:ParameterName><TMPL_var XMLESCAPE(data.nuclideCode)></BsWfs:ParameterName>
                 <BsWfs:ParameterValue><TMPL_var data.concentration></BsWfs:ParameterValue>
               </BsWfs:BsWfsElement>
             </wfs:member>

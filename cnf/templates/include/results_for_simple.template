@@ -7,8 +7,8 @@
                     </gml:Point>
                 </BsWfs:Location>
                 <BsWfs:Time><TMPL_var row.epochTimeStr></BsWfs:Time>
-                <BsWfs:ParameterName><TMPL_var group.paramList[param.__index__].name></BsWfs:ParameterName>
-                <BsWfs:ParameterValue><TMPL_var param></BsWfs:ParameterValue>
+                <BsWfs:ParameterName><TMPL_var XMLESCAPE(group.paramList[param.__index__].name)></BsWfs:ParameterName>
+                <BsWfs:ParameterValue><TMPL_var XMLESCAPE(param)></BsWfs:ParameterValue>
             </BsWfs:BsWfsElement>
 	</wfs:member>
 	</TMPL_foreach></TMPL_foreach></TMPL_foreach>

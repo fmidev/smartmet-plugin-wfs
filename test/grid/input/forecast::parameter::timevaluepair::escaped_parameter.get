@@ -1,0 +1,2 @@
+GET /wfs?request=GetFeature&storedquery_id=forecast::parameter::timevaluepair&place=Helsinki&starttime=2008-08-05T12:00:00Z&endtime=2008-08-05T13:00:00Z&parameter=Temperature,x%22%3E%3Cb%3E%26&models=ecmwf_eurooppa_pinta HTTP/1.0
+

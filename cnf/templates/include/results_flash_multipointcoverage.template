@@ -24,7 +24,7 @@
           <!-- Definition of the values given in the rangeSet -->
           <gmlcov:rangeType>
             <swe:DataRecord>
-              <TMPL_foreach paramList as param><swe:field name="<TMPL_var param.name>" xlink:href="http://catalog.fmi.fi/hav/observable-property?<TMPL_var param.name>"/>
+              <TMPL_foreach paramList as param><swe:field name="<TMPL_var XMLESCAPE(param.name)>" xlink:href="http://catalog.fmi.fi/hav/observable-property?<TMPL_var XMLESCAPE(param.name)>"/>
               </TMPL_foreach></swe:DataRecord>
           </gmlcov:rangeType>
         </gmlcov:MultiPointCoverage>

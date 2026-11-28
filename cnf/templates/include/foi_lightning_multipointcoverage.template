@@ -1,5 +1,5 @@
             <om:featureOfInterest>
-                <sams:SF_SpatialSamplingFeature gml:id="enn-s-<TMPL_var queryNum>-<TMPL_var param.name>">
+                <sams:SF_SpatialSamplingFeature gml:id="enn-s-<TMPL_var queryNum>-<TMPL_var XMLESCAPE(param.name)>">
           <sam:sampledFeature>
                    <target:SurfaceWeatherTargetArea gml:id="<TMPL_var sampledFeatureTargetId>">
                         <target:geometry>

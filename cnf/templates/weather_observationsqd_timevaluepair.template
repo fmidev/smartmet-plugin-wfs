@@ -6,7 +6,7 @@
 <TMPL_include "include/refs_obs_timevaluepair.template">
 <TMPL_if (!DEFINED(hits_only))> <TMPL_FOREACH groups AS group> <TMPL_foreach group.paramList as param>
     <wfs:member>
-        <omso:PointTimeSeriesObservation gml:id="<TMPL_var param.featureId>-<TMPL_var param.name>">
+        <omso:PointTimeSeriesObservation gml:id="<TMPL_var param.featureId>-<TMPL_var XMLESCAPE(param.name)>">
 	    <TMPL_include "include/time_obsqd_timevaluepair.template">
 	    <om:procedure <TMPL_include "include/link_obsqd_process.template">/>
             <om:observedProperty <TMPL_include "include/link_observableqd_property.template">/>

@@ -11,7 +11,7 @@
             <gml:DataBlock>
               <gml:rangeParameters/>
               <gml:doubleOrNilReasonTupleList>
-                <TMPL_foreach returnArray as row><TMPL_foreach row.data as param><TMPL_var param> </TMPL_foreach>
+                <TMPL_foreach returnArray as row><TMPL_foreach row.data as param><TMPL_var XMLESCAPE(param)> </TMPL_foreach>
                 </TMPL_foreach></gml:doubleOrNilReasonTupleList>
             </gml:DataBlock>
           </gml:rangeSet>
@@ -22,7 +22,7 @@
           </gml:coverageFunction>
           <gmlcov:rangeType>
             <swe:DataRecord>
-              <TMPL_foreach paramList as param><swe:field name="<TMPL_var param.name>" <TMPL_include "link_observable_property.template">/>
+              <TMPL_foreach paramList as param><swe:field name="<TMPL_var XMLESCAPE(param.name)>" <TMPL_include "link_observable_property.template">/>
               </TMPL_foreach></swe:DataRecord>
           </gmlcov:rangeType>
         </gmlcov:MultiPointCoverage>

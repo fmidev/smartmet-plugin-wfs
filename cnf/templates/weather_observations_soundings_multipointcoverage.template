@@ -54,7 +54,7 @@
             <om:observedProperty <TMPL_include "include/link_observable_property.template">/>
             <om:featureOfInterest>
                 <sams:SF_SpatialSamplingFeature gml:id="<TMPL_var CONCAT("foi-ssf-",group.__index__ + 1,"-fmisid-",group.station.fmisid)>">
-                    <sam:sampledFeature xlink:href="http://xml.fmi.fi/sampledFeature/soundingArea.php?id=<TMPL_var group.station.fmisid>" xlink:title="<TMPL_var group.station.name> sounding target area"/>
+                    <sam:sampledFeature xlink:href="http://xml.fmi.fi/sampledFeature/soundingArea.php?id=<TMPL_var group.station.fmisid>" xlink:title="<TMPL_var XMLESCAPE(group.station.name)> sounding target area"/>
                     <sam:relatedSamplingFeature>
                         <sam:SamplingFeatureComplex>
                             <sam:role xlink:title="Launched from" xlink:href="http://xml.fmi.fi/namespace/samplingFeatureRelation/launchedFrom"/>
@@ -63,16 +63,16 @@
                                     <sam:sampledFeature>
                                         <target:Location gml:id="<TMPL_var CONCAT("foi-ssf-ssf-loc-",group.__index__ + 1,"-fmisid-",group.station.fmisid)>">
                                             <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid"><TMPL_var group.station.fmisid></gml:identifier>
-                                            <gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name"><TMPL_var group.station.name></gml:name>
+                                            <gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name"><TMPL_var XMLESCAPE(group.station.name)></gml:name>
                                             <TMPL_if group.station.geoid><gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid"><TMPL_var group.station.geoid></gml:name></TMPL_if>
                                             <TMPL_if group.station.wmo><gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/wmo"><TMPL_var group.station.wmo></gml:name></TMPL_if>
                                             <target:representativePoint xlink:href="#point-<TMPL_var group.station.fmisid>"/>
-                                            <TMPL_if group.station.region><target:region codeSpace="http://xml.fmi.fi/namespace/location/region"><TMPL_var group.station.region></target:region></TMPL_if>
+                                            <TMPL_if group.station.region><target:region codeSpace="http://xml.fmi.fi/namespace/location/region"><TMPL_var XMLESCAPE(group.station.region)></target:region></TMPL_if>
                                         </target:Location>
                                     </sam:sampledFeature>
                                     <sams:shape>
                                         <gml:Point gml:id="<TMPL_var CONCAT("foi-ssf-ssf-point-",group.__index__ + 1,"-fmisid-",group.station.fmisid)>" srsName="<TMPL_var projSrsName>" srsDimension="<TMPL_var projSrsDim>">
-                                            <gml:name><TMPL_var group.station.name></gml:name>
+                                            <gml:name><TMPL_var XMLESCAPE(group.station.name)></gml:name>
                                             <gml:pos><TMPL_var group.station.x> <TMPL_var group.station.y><TMPL_if group.station.elevation> <TMPL_var group.station.elevation></TMPL_if></gml:pos>
                                         </gml:Point>
                                     </sams:shape>
@@ -115,7 +115,7 @@
                         <gml:DataBlock>
                             <gml:rangeParameters/>
                             <gml:doubleOrNilReasonTupleList><TMPL_foreach group.obsReturnArray as row>
-                              <TMPL_foreach row.data as param><TMPL_var param.value> <TMPL_if DEFINED(param.quality)><TMPL_var param.quality> </TMPL_if></TMPL_foreach></TMPL_foreach>
+                              <TMPL_foreach row.data as param><TMPL_var XMLESCAPE(param.value)> <TMPL_if DEFINED(param.quality)><TMPL_var param.quality> </TMPL_if></TMPL_foreach></TMPL_foreach>
                             </gml:doubleOrNilReasonTupleList>
                         </gml:DataBlock>
                     </gml:rangeSet>
@@ -126,7 +126,7 @@
                     </gml:coverageFunction>
                     <gmlcov:rangeType>
                         <swe:DataRecord>
-                          <TMPL_foreach group.obsParamList as obsParam><swe:field name="<TMPL_var obsParam.name>" <TMPL_include "include/link_observable_property.template"><TMPL_if DEFINED(obsParam.isQCParameter)>>
+                          <TMPL_foreach group.obsParamList as obsParam><swe:field name="<TMPL_var XMLESCAPE(obsParam.name)>" <TMPL_include "include/link_observable_property.template"><TMPL_if DEFINED(obsParam.isQCParameter)>>
                           <swe:Category><swe:codeSpace xlink:href="<TMPL_var protocol><TMPL_var hostname><TMPL_var fmi_apikey_prefix><TMPL_var fmi_apikey>/meta?qualitycode=&amp;language=<TMPL_var language>&amp;"/></swe:Category>
                         </swe:field><TMPL_else>/></TMPL_if>
                       </TMPL_foreach>

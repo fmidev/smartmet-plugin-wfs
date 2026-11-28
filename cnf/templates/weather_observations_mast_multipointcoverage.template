@@ -54,20 +54,20 @@
                             <sam:role xlink:title="Related groud observation station" xlink:href="http://xml.fmi.fi/namespace/relation/groud-observation-station"/>
                             <sam:relatedSamplingFeature>
                                 <sams:SF_SpatialSamplingFeature gml:id="<TMPL_var CONCAT("obs-station-",group.__index__ + 1)>-fmisid-<TMPL_var group.station.fmisid>">
-                                    <gml:description>Meteorological observation station for <TMPL_if group.station.region><TMPL_var group.station.region> </TMPL_if>mast observations</gml:description>
+                                    <gml:description>Meteorological observation station for <TMPL_if group.station.region><TMPL_var XMLESCAPE(group.station.region)> </TMPL_if>mast observations</gml:description>
                                     <sam:sampledFeature>
                                         <target:Location gml:id="<TMPL_var CONCAT("obsloc-",group.__index__ + 1)>-fmisid-<TMPL_var group.station.fmisid>-pos">
                                             <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid"><TMPL_var group.station.fmisid></gml:identifier>
-                                            <TMPL_if group.station.name><gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name"><TMPL_var group.station.name></gml:name></TMPL_if>
+                                            <TMPL_if group.station.name><gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name"><TMPL_var XMLESCAPE(group.station.name)></gml:name></TMPL_if>
                                             <TMPL_if group.station.geoid><gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid"><TMPL_var group.station.geoid></gml:name></TMPL_if>
                                             <TMPL_if group.station.wmo><gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/wmo"><TMPL_var group.station.wmo></gml:name></TMPL_if>
                                             <target:representativePoint xlink:href="#point-<TMPL_var group.station.fmisid>"/>
-                                            <TMPL_if group.station.region><target:region codeSpace="http://xml.fmi.fi/namespace/location/region"><TMPL_var group.station.region></target:region></TMPL_if>
+                                            <TMPL_if group.station.region><target:region codeSpace="http://xml.fmi.fi/namespace/location/region"><TMPL_var XMLESCAPE(group.station.region)></target:region></TMPL_if>
                                         </target:Location>
                                     </sam:sampledFeature>
                                     <sams:shape>
                                         <gml:Point gml:id="<TMPL_var CONCAT("point-",group.__index__ + 1)>-<TMPL_var group.station.fmisid>" <TMPL_if axisLabels>axisLabels="<TMPL_var axisLabels>" </TMPL_if>srsName="<TMPL_var projSrsName>" srsDimension="<TMPL_var projSrsDim>">
-                                            <gml:name><TMPL_var group.station.name></gml:name>
+                                            <gml:name><TMPL_var XMLESCAPE(group.station.name)></gml:name>
                                             <gml:pos><TMPL_var group.station.x> <TMPL_var group.station.y><TMPL_if group.station.elevation> <TMPL_var group.station.elevation></TMPL_if></gml:pos>
                                         </gml:Point>
                                     </sams:shape>
@@ -110,7 +110,7 @@
                     </gml:coverageFunction>
                     <gmlcov:rangeType>
                         <swe:DataRecord>
-                        <TMPL_foreach group.obsParamList as obsParam><swe:field name="<TMPL_var obsParam.name>" <TMPL_include "include/link_observable_property.template"><TMPL_if DEFINED(obsParam.isQCParameter)>>
+                        <TMPL_foreach group.obsParamList as obsParam><swe:field name="<TMPL_var XMLESCAPE(obsParam.name)>" <TMPL_include "include/link_observable_property.template"><TMPL_if DEFINED(obsParam.isQCParameter)>>
                           <swe:Category><swe:codeSpace xlink:href="<TMPL_var protocol><TMPL_var hostname><TMPL_var fmi_apikey_prefix><TMPL_var fmi_apikey>/meta?qualitycode=&amp;language=<TMPL_var language>&amp;"/></swe:Category>
                         </swe:field><TMPL_else>/></TMPL_if>
                         </TMPL_foreach>

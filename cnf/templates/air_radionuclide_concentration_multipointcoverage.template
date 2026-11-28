@@ -17,7 +17,7 @@
           <gml:timePosition><TMPL_var group.obsResultTime></gml:timePosition>
         </gml:TimeInstant>
       </om:resultTime>
-      <om:procedure xlink:href="http://xml.fmi.fi/inspire/process/stuk/<TMPL_var query_parameters.stationType[0]>"/>
+      <om:procedure xlink:href="http://xml.fmi.fi/inspire/process/stuk/<TMPL_var XMLESCAPE(query_parameters.stationType[0])>"/>
       <om:parameter>
         <om:NamedValue>
           <om:name xlink:href="https://inspire.ec.europa.eu/codeList/ProcessParameterValue/value/analysisNumber"/>
@@ -33,7 +33,7 @@
             <target:Location gml:id="obsloc-<TMPL_var group.groupNum>-fmisid-<TMPL_var group.fmisid>-pos">
               <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid"><TMPL_var group.fmisid></gml:identifier>
               <TMPL_if group.memberCode><gml:name codeSpace="http://xml.fmi.fi/namespace/stationcode/stuk-air"><TMPL_var group.memberCode></gml:name></TMPL_if>
-              <TMPL_if group.stationFormalName><gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name"><TMPL_var group.stationFormalName></gml:name></TMPL_if>
+              <TMPL_if group.stationFormalName><gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name"><TMPL_var XMLESCAPE(group.stationFormalName)></gml:name></TMPL_if>
               <target:representativePoint xlink:href="#point-<TMPL_var group.groupNum>-fmisid-<TMPL_var group.fmisid>"/>
               <TMPL_if group.region><target:region codeSpace="http://xml.fmi.fi/namespace/location/region"><TMPL_var group.region></target:region></TMPL_if>
               <TMPL_if group.country><target:region codeSpace="http://xml.fmi.fi/namespace/location/country"><TMPL_var group.country></target:region></TMPL_if>
@@ -41,7 +41,7 @@
           </sam:sampledFeature>
           <sams:shape>
             <gml:Point gml:id="point-<TMPL_var group.groupNum>-fmisid-<TMPL_var group.fmisid>" srsName="<TMPL_var projSrsName>" srsDimension="<TMPL_var projSrsDim>">
-              <TMPL_if group.stationFormalName><gml:name><TMPL_var group.stationFormalName></gml:name></TMPL_if>
+              <TMPL_if group.stationFormalName><gml:name><TMPL_var XMLESCAPE(group.stationFormalName)></gml:name></TMPL_if>
               <gml:pos><TMPL_var group.x> <TMPL_var group.y><TMPL_if group.elevation> <TMPL_var group.elevation></TMPL_if></gml:pos>
             </gml:Point>
           </sams:shape>
@@ -76,33 +76,33 @@
                     <swe:uom code="m3"/>
                   </swe:Quantity>
                 </swe:field><TMPL_foreach group.data as data>
-                <swe:field name="<TMPL_var data.nuclideCode>">
+                <swe:field name="<TMPL_var XMLESCAPE(data.nuclideCode)>">
                   <swe:Quantity><TMPL_if in_set(language, "fin")>
-                    <swe:label><TMPL_if DEFINED(data.nuclideName)><TMPL_var data.nuclideName><TMPL_else><TMPL_var data.nuclideCode></TMPL_if> aktiivisuuspitoisuus</swe:label>
-                    <swe:description><TMPL_if DEFINED(data.nuclideName)><TMPL_var data.nuclideName><TMPL_else><TMPL_var data.nuclideCode></TMPL_if> radionuklidin aktiivisuuspitoisuus ilmassa.</swe:description><TMPL_else>
-                    <swe:label><TMPL_if DEFINED(data.nuclideName)><TMPL_var data.nuclideName><TMPL_else><TMPL_var data.nuclideCode></TMPL_if> activity concentration</swe:label>
-                    <swe:description><TMPL_if DEFINED(data.nuclideName)><TMPL_var data.nuclideName><TMPL_else><TMPL_var data.nuclideCode></TMPL_if> radionuclide activity concentration in air.</swe:description></TMPL_if>
+                    <swe:label><TMPL_if DEFINED(data.nuclideName)><TMPL_var XMLESCAPE(data.nuclideName)><TMPL_else><TMPL_var XMLESCAPE(data.nuclideCode)></TMPL_if> aktiivisuuspitoisuus</swe:label>
+                    <swe:description><TMPL_if DEFINED(data.nuclideName)><TMPL_var XMLESCAPE(data.nuclideName)><TMPL_else><TMPL_var XMLESCAPE(data.nuclideCode)></TMPL_if> radionuklidin aktiivisuuspitoisuus ilmassa.</swe:description><TMPL_else>
+                    <swe:label><TMPL_if DEFINED(data.nuclideName)><TMPL_var XMLESCAPE(data.nuclideName)><TMPL_else><TMPL_var XMLESCAPE(data.nuclideCode)></TMPL_if> activity concentration</swe:label>
+                    <swe:description><TMPL_if DEFINED(data.nuclideName)><TMPL_var XMLESCAPE(data.nuclideName)><TMPL_else><TMPL_var XMLESCAPE(data.nuclideCode)></TMPL_if> radionuclide activity concentration in air.</swe:description></TMPL_if>
                     <swe:uom code="uBq/m3" />
                   </swe:Quantity>
                 </swe:field>
-                <swe:field name="<TMPL_var data.nuclideCode>-uncertainty">
+                <swe:field name="<TMPL_var XMLESCAPE(data.nuclideCode)>-uncertainty">
                   <swe:Quantity><TMPL_if in_set(language, "fin")>
-                    <swe:label><TMPL_if DEFINED(data.nuclideName)><TMPL_var data.nuclideName><TMPL_else><TMPL_var data.nuclideCode></TMPL_if> tuloksen suhteellinen epävarmuus</swe:label>
-                    <swe:description><TMPL_if DEFINED(data.nuclideName)><TMPL_var data.nuclideName><TMPL_else><TMPL_var data.nuclideCode></TMPL_if> nuklidin aktiivisuuspitoisuuden suhteellinen epävarmuus
+                    <swe:label><TMPL_if DEFINED(data.nuclideName)><TMPL_var XMLESCAPE(data.nuclideName)><TMPL_else><TMPL_var XMLESCAPE(data.nuclideCode)></TMPL_if> tuloksen suhteellinen epävarmuus</swe:label>
+                    <swe:description><TMPL_if DEFINED(data.nuclideName)><TMPL_var XMLESCAPE(data.nuclideName)><TMPL_else><TMPL_var XMLESCAPE(data.nuclideCode)></TMPL_if> nuklidin aktiivisuuspitoisuuden suhteellinen epävarmuus
                       prosentteina (+/- X%) sigma 1 (~68%) luottamusvälillä. Pienempi prosenttiluku tarkoittaa varmempaa tulosta.</swe:description><TMPL_else>
-                    <swe:label>Relative uncertainty of <TMPL_if DEFINED(data.nuclideName)><TMPL_var data.nuclideName><TMPL_else><TMPL_var data.nuclideCode></TMPL_if> result</swe:label>
-                    <swe:description>Uncertainty of <TMPL_if DEFINED(data.nuclideName)><TMPL_var data.nuclideName><TMPL_else><TMPL_var data.nuclideCode></TMPL_if> nuclide activity concentration result,
+                    <swe:label>Relative uncertainty of <TMPL_if DEFINED(data.nuclideName)><TMPL_var XMLESCAPE(data.nuclideName)><TMPL_else><TMPL_var XMLESCAPE(data.nuclideCode)></TMPL_if> result</swe:label>
+                    <swe:description>Uncertainty of <TMPL_if DEFINED(data.nuclideName)><TMPL_var XMLESCAPE(data.nuclideName)><TMPL_else><TMPL_var XMLESCAPE(data.nuclideCode)></TMPL_if> nuclide activity concentration result,
                       percent (+/- X%) at sigma 1 (~68%) confidence interval. Smaller the percentage means
                       more certain result.</swe:description></TMPL_if>
                     <swe:uom code="%"/>
                   </swe:Quantity>
                 </swe:field><TMPL_if data.dataQuality>
-                <swe:field name="<TMPL_var data.nuclideCode>-quality">
+                <swe:field name="<TMPL_var XMLESCAPE(data.nuclideCode)>-quality">
                   <swe:Quantity><TMPL_if in_set(language, "fin")>
-                    <swe:label><TMPL_if DEFINED(data.nuclideName)><TMPL_var data.nuclideName><TMPL_else><TMPL_var data.nuclideCode></TMPL_if> aktiivisuuspitoisuusarvon laatukoodi</swe:label>
-                    <swe:description><TMPL_if DEFINED(data.nuclideName)><TMPL_var data.nuclideName><TMPL_else><TMPL_var data.nuclideCode></TMPL_if> aktiivisuuspitoisuusarvon laatukoodi.</swe:description><TMPL_else>
-                    <swe:label>Quality of <TMPL_if DEFINED(data.nuclideName)><TMPL_var data.nuclideName><TMPL_else><TMPL_var data.nuclideCode></TMPL_if> activity concentration result</swe:label>
-                    <swe:description>Quality code of <TMPL_if DEFINED(data.nuclideName)><TMPL_var data.nuclideName><TMPL_else><TMPL_var data.nuclideCode></TMPL_if> radionuclide activity concentration result</swe:description></TMPL_if>
+                    <swe:label><TMPL_if DEFINED(data.nuclideName)><TMPL_var XMLESCAPE(data.nuclideName)><TMPL_else><TMPL_var XMLESCAPE(data.nuclideCode)></TMPL_if> aktiivisuuspitoisuusarvon laatukoodi</swe:label>
+                    <swe:description><TMPL_if DEFINED(data.nuclideName)><TMPL_var XMLESCAPE(data.nuclideName)><TMPL_else><TMPL_var XMLESCAPE(data.nuclideCode)></TMPL_if> aktiivisuuspitoisuusarvon laatukoodi.</swe:description><TMPL_else>
+                    <swe:label>Quality of <TMPL_if DEFINED(data.nuclideName)><TMPL_var XMLESCAPE(data.nuclideName)><TMPL_else><TMPL_var XMLESCAPE(data.nuclideCode)></TMPL_if> activity concentration result</swe:label>
+                    <swe:description>Quality code of <TMPL_if DEFINED(data.nuclideName)><TMPL_var XMLESCAPE(data.nuclideName)><TMPL_else><TMPL_var XMLESCAPE(data.nuclideCode)></TMPL_if> radionuclide activity concentration result</swe:description></TMPL_if>
                     <swe:uom code="Index" />
                   </swe:Quantity>
                   <swe:Category><swe:codeSpace xlink:href="<TMPL_var protocol><TMPL_var hostname><TMPL_var fmi_apikey_prefix><TMPL_var fmi_apikey>/meta?qualitycode=&amp;language=<TMPL_var language>&amp;"/></swe:Category>

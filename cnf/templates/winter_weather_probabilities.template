@@ -42,7 +42,7 @@
           <sam:sampledFeature>
             <saf:Aerodrome gml:id="<TMPL_var wfs_member.precipitation_form_id>-precipitation-<TMPL_var wfs_member.location_indicator_icao><TMPL_var CONCAT("-",wfs_member.__index__ + 1,"-",timestep_data.__index__ + 1,"-sampled-feature")>">
               <saf:designator><TMPL_var wfs_member.designator></saf:designator>
-              <saf:name><TMPL_var wfs_member.name></saf:name>
+              <saf:name><TMPL_var XMLESCAPE(wfs_member.name)></saf:name>
               <saf:locationIndicatorICAO><TMPL_var wfs_member.location_indicator_icao></saf:locationIndicatorICAO>
               <saf:fieldElevation uom="m"><TMPL_var wfs_member.field_elevation></saf:fieldElevation>
               <saf:ARP>

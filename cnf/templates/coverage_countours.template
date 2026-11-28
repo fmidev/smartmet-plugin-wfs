@@ -62,7 +62,7 @@
 </om:featureOfInterest>
   <om:result>
     <TMPL_if (size(wfs_member.result.surface_members) gt 0)>
-      <fmicov:phenomenonArea dateTime="<TMPL_var wfs_member.result.timestamp>" parameter="<TMPL_var wfs_member.result.name>"<TMPL_if DEFINED(wfs_member.result.unit)> unit="<TMPL_var wfs_member.result.unit>"</TMPL_if> low="<TMPL_var wfs_member.result.lovalue>" high="<TMPL_var wfs_member.result.hivalue>"
+      <fmicov:phenomenonArea dateTime="<TMPL_var wfs_member.result.timestamp>" parameter="<TMPL_var XMLESCAPE(wfs_member.result.name)>"<TMPL_if DEFINED(wfs_member.result.unit)> unit="<TMPL_var XMLESCAPE(wfs_member.result.unit)>"</TMPL_if> low="<TMPL_var wfs_member.result.lovalue>" high="<TMPL_var wfs_member.result.hivalue>"
       gml:id="<TMPL_var CONCAT("fmicov-phenomenon-area-wfs-member-",wfs_member.__index__ + 1,"-",wfs_member.result.name)>"  srsDimension="2" srsName="<TMPL_var proj_uri>">
       <TMPL_foreach wfs_member.result.surface_members as surface_member>
 	<gml:surfaceMember>

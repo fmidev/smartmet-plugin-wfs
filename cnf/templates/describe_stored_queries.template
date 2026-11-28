@@ -18,7 +18,7 @@
     <TMPL_var XMLESCAPE(query.abstract)>
     </Abstract>
     <TMPL_foreach query.params as param>
-    <Parameter name="<TMPL_var param.name>" type="<TMPL_var param.type>">
+    <Parameter name="<TMPL_var XMLESCAPE(param.name)>" type="<TMPL_var param.type>">
       <Title><TMPL_var XMLESCAPE(param.title)></Title>
       <Abstract>
       <TMPL_var XMLESCAPE(param.abstract)>

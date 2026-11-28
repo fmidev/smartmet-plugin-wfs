@@ -32,7 +32,7 @@
                         </gml:CoverageMappingRule>
                     </gml:coverageFunction>
                     <gmlcov:rangeType>
-                        <swe:DataRecord><TMPL_foreach dataset.params.param as param><swe:field name="<TMPL_var param>" <TMPL_include "include/link_observable_property_grid.template">/></TMPL_foreach></swe:DataRecord>
+                        <swe:DataRecord><TMPL_foreach dataset.params.param as param><swe:field name="<TMPL_var XMLESCAPE(param)>" <TMPL_include "include/link_observable_property_grid.template">/></TMPL_foreach></swe:DataRecord>
                     </gmlcov:rangeType>              
                 </gmlcov:RectifiedGridCoverage>
             </om:result>

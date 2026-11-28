@@ -31,8 +31,8 @@
           <inspire:namespace><TMPL_if DEFINED(network.inspireNamespace)><TMPL_var network.inspireNamespace><TMPL_else>fi.fmi.network.id</TMPL_if></inspire:namespace>
         </inspire:Identifier>
       </ef:inspireId>
-      <ef:name><TMPL_var network.name></ef:name>
-      <ef:additionalDescription><TMPL_var network.description></ef:additionalDescription>
+      <ef:name><TMPL_var XMLESCAPE(network.name)></ef:name>
+      <ef:additionalDescription><TMPL_var XMLESCAPE(network.description)></ef:additionalDescription>
       <ef:mediaMonitored xlink:href="<TMPL_if network.mediaMonitored>https://inspire.ec.europa.eu/codeList/MediaValue/<TMPL_var network.mediaMonitored>" xlink:title="<TMPL_var network.mediaMonitored>"<TMPL_else>" nilReason="missing"</TMPL_if> />
       <ef:responsibleParty>
         <ins_base2:RelatedParty>
