@@ -457,9 +457,14 @@ bw::ContourQueryResultSet bw::StoredContourQueryHandler::getContours_qEngine(
         options.filter_size = queryParameter.smoothing_size;
       }
 
+      // A time step outside the data has no contours, other errors are reported
+      const auto validtimes = queryParameter.q->validTimes();
+      if (!validtimes || validtimes->empty() || utctime < validtimes->front() ||
+          utctime > validtimes->back())
+        continue;
+
       std::vector<OGRGeometryPtr> geoms;
 
-      try
       {
         auto qhash = queryParameter.q->hashValue();
         auto valueshash = qhash;
@@ -469,7 +474,8 @@ bw::ContourQueryResultSet bw::StoredContourQueryHandler::getContours_qEngine(
 
         if (!queryParameter.q->param(options.parameter.number()))
         {
-          throw Fmi::Exception(BCP, "Parameter '" + options.parameter.name() + "' unavailable.");
+          throw Fmi::Exception(BCP, "Parameter '" + options.parameter.name() + "' unavailable.")
+              .addParameter(WFS_EXCEPTION_CODE, WFS_INVALID_PARAMETER_VALUE);
         }
 
         if (!queryParameter.q->firstLevel())
@@ -483,7 +489,8 @@ bw::ContourQueryResultSet bw::StoredContourQueryHandler::getContours_qEngine(
           if (!queryParameter.q->selectLevel(*options.level))
           {
             throw Fmi::Exception(
-                BCP, "Level value " + Fmi::to_string(*options.level) + " is not available.");
+                BCP, "Level value " + Fmi::to_string(*options.level) + " is not available.")
+                .addParameter(WFS_EXCEPTION_CODE, WFS_INVALID_PARAMETER_VALUE);
           }
         }
 
@@ -491,11 +498,6 @@ bw::ContourQueryResultSet bw::StoredContourQueryHandler::getContours_qEngine(
         CoordinatesPtr coords = q_engine->getWorldCoordinates(queryParameter.q, queryParameter.sr);
 
         geoms = contour_engine->contour(qhash, queryParameter.sr, *matrix, *coords, options);
-      }
-      catch (const std::exception&)
-      {
-        Fmi::rethrow_if_cancelled();
-        continue;
       }
 #ifdef MYDEBUG
       if (pGeom->getGeometryType() == wkbMultiPolygon)
