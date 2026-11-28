@@ -390,20 +390,23 @@ void StoredObsQueryHandler::assign_groups(std::map<std::string, SiteRec>& site_m
       item.second.group_id = group_id;
       item.second.ind_in_group = 0;
 
+      // A copy for each station: the parameter ids below must not change the next group id
+      FeatureID station_feature_id = feature_id;
+
       const char* place_params[] = {
           P_WMOS, P_LPNNS, P_FMISIDS, P_PLACES, P_LATLONS, P_GEOIDS, P_KEYWORD, P_BOUNDING_BOX};
       for (auto& place_param : place_params)
       {
-        feature_id.erase_param(place_param);
+        station_feature_id.erase_param(place_param);
       }
-      feature_id.add_param(P_FMISIDS, fmisid);
-      group_map[group_id].feature_id = feature_id.get_id();
+      station_feature_id.add_param(P_FMISIDS, fmisid);
+      group_map[group_id].feature_id = station_feature_id.get_id();
 
       for (const std::string& param_name : param_names)
       {
-        feature_id.erase_param(P_METEO_PARAMETERS);
-        feature_id.add_param(P_METEO_PARAMETERS, param_name);
-        group_map[group_id].param_ids[param_name] = feature_id.get_id();
+        station_feature_id.erase_param(P_METEO_PARAMETERS);
+        station_feature_id.add_param(P_METEO_PARAMETERS, param_name);
+        group_map[group_id].param_ids[param_name] = station_feature_id.get_id();
       }
     }
   }

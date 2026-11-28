@@ -1,0 +1,1 @@
+request=GetFeature&storedquery_id=ObsTest&wmo=2978,2974&begin=20130805T080000Z&end=20130805T090000Z&parameter=t2m,ws_10min

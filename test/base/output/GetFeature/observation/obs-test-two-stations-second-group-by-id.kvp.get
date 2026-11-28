@@ -1,0 +1,146 @@
+Global data object:
+
+   fmi_apikey = "foobar";
+   fmi_apikey_prefix = "/fmi-apikey/";
+   groups = [
+              {
+                'crs' : "EPSG::4326",
+                'featureId' : "WFS-hrCZT4u8Avxbg8SA_J86vfZinM2JTowp0_FzqZefSFpYsufTuqaduW179CoSsEnhjY.XOtSLQpx3TpozZNmdl3ZKmnblte_QqErhp.Z2bbp56cnOsxiwYOW7F0a8vnvv5ZL._tl5d.WnphxbMsTM2YemXn0iZmzfjw7MtambTfjSV3XpmcNbbh8RNPPph3Y8tK1dCA0tuHxF4b8ejnOiY3tuXpl30MPLDty9MvLnWN0Zba0O_O.xYbdO5rbdPPnp3Z6mXx0rG3Ydza3dds_NT6Yemnfu5zhNbj1w7NPTzJ3Zt8TW59MPTTv3VPPDLWhv4Zd2TD0wtzn038suTj1y8vN_TkrOn4udTLz6NDpp25afTLwn5CaHTTty2t.7LWNVqQw-",
+                'groupId' : "1-1",
+                'groupNum' : 1,
+                'obsParamList' : [
+                                   {
+                                     'featureId' : "WFS-TIwjfM9RaPJpCw4F_81y3NCbHnGJTowp0_FzqZefSFpYsufTuqaduW179CoSsEnhjY.XOtSLQpx3TpozZNmdl3ZKmnblte_QqErhp.Z2bbp56cnOsxiwYOW7F0a8vnvv5ZL._tl5d.WnphxbMsTM2YemXn0iZmzfjw7MtambTfjSV3XpmcNbbh8RNPPph3Y8tK1dCA0tuHxF4b8ejnOiY3tuXpl30MPLDty9MvLnWN0ZbWtt08.endnqZfHSsbdh3Nrd12z81Pph6ad.7nOE1uPXDs09PMndm3xNbn0w9NO_dU88MtaG_hl3ZMPTC3OfTfyy5OPXLy839OSs6fi51MvPo0Omnblp9MvCfkJodNO3La37stY1WpDA",
+                                     'name' : "t2m"
+                                   },
+                                   {
+                                     'featureId' : "WFS-rdiPajp8GJMScOUAPMGyl3qUer6JTowp0_FzqZefSFpYsufTuqaduW179CoSsEnhjY.XOtSLQpx3TpozZNmdl3ZKmnblte_QqErhp.Z2bbp56cnOsxiwYOW7F0a8vnvv5ZL._tl5d.WnphxbMsTM2YemXn0iZmzfjw7MtambTfjSV3XpmcNbbh8RNPPph3Y8tK1dCA0tuHxF4b8ejnOiY3tuXpl30MPLDty9MvLnWh3532LDbp3Nbbp589O7PUy.OlY27DubW7rtn5qfTD00793OcJrceuHZp6eZO7Nvia3Pph6ad.6p54Za0N_DLuyYemFuc.m_llyceuXl5v6clZ0_FzqZefRodNO3LT6ZeE_ITQ6aduW1v3ZaxqtSGA--",
+                                     'name' : "ws_10min"
+                                   }
+                                 ],
+                'obsPhenomenonEndTime' : "2013-08-05T09:00:00Z",
+                'obsPhenomenonStartTime' : "2013-08-05T08:00:00Z",
+                'obsResultTime' : "2013-08-05T09:00:00Z",
+                'obsReturnArray' : [
+                                     {
+                                       'data' : [
+                                                  {
+                                                    'value' : "20.7"
+                                                  },
+                                                  {
+                                                    'value' : "1.0"
+                                                  }
+                                                ],
+                                       'epochTime' : 1375689600,
+                                       'epochTimeStr' : "2013-08-05T08:00:00Z",
+                                       'x' : "60.17523",
+                                       'y' : "24.94459"
+                                     },
+                                     {
+                                       'data' : [
+                                                  {
+                                                    'value' : "21.3"
+                                                  },
+                                                  {
+                                                    'value' : "1.3"
+                                                  }
+                                                ],
+                                       'epochTime' : 1375693200,
+                                       'epochTimeStr' : "2013-08-05T09:00:00Z",
+                                       'x' : "60.17523",
+                                       'y' : "24.94459"
+                                     }
+                                   ],
+                'obsStationList' : [
+                                     {
+                                       'bearing' : "nan",
+                                       'distance' : "nan",
+                                       'fmisid' : "100971",
+                                       'geoid' : "-16000150",
+                                       'name' : "Helsinki Kaisaniemi",
+                                       'region' : "Helsinki",
+                                       'wmo' : "2978",
+                                       'x' : "60.17523",
+                                       'y' : "24.94459"
+                                     }
+                                   ],
+                'timestep' : 60
+              }
+            ];
+   hostname = "opendata.fmi.fi";
+   language = "eng";
+   named_parameters = {
+                        'defaultmeteoparam' : [
+                                                "Temperature",
+                                                "pressure",
+                                                "WindSpeedMS",
+                                                "WindDirection",
+                                                "Precipitation1h"
+                                              ]
+                      };
+   numMatched = 1;
+   numParam = 2;
+   numReturned = 1;
+   projEpochSrsDim = 3;
+   projEpochSrsName = "https://xml.fmi.fi/gml/crs/compoundCRS.php?crs=4326&amp;time=unixtime";
+   projSrsDim = 2;
+   projSrsName = "http://www.opengis.net/def/crs/EPSG/0/4326";
+   protocol = "http://";
+   queryName = "ObsTest";
+   queryNum = 1;
+   query_parameters = {
+                        'beginTime' : [
+                                        "20130805T080000Z"
+                                      ],
+                        'crs' : [
+                                  "EPSG::4326"
+                                ],
+                        'endTime' : [
+                                      "20130805T090000Z"
+                                    ],
+                        'fmisids' : [
+                                      "100971"
+                                    ],
+                        'keyword_overwritable' : [
+                                                   "false"
+                                                 ],
+                        'latest' : [
+                                     "false"
+                                   ],
+                        'locale' : [
+                                     "fi_FI.utf8"
+                                   ],
+                        'maxDistance' : [
+                                          "50000"
+                                        ],
+                        'maxEpochs' : [
+                                        "200"
+                                      ],
+                        'meteoParameters' : [
+                                              "t2m",
+                                              "ws_10min"
+                                            ],
+                        'missingText' : [
+                                          "nan"
+                                        ],
+                        'numOfStations' : [
+                                            "1"
+                                          ],
+                        'qualityInfo' : [
+                                          "false"
+                                        ],
+                        'stationType' : [
+                                          "opendata"
+                                        ],
+                        'storedquery_id' : [
+                                             "ObsTest"
+                                           ],
+                        'timeStep' : [
+                                       "60"
+                                     ],
+                        'timeZone' : [
+                                       "UTC"
+                                     ]
+                      };
+   responseTimestamp = "2012-12-12T12:12:12Z"
+ 
