@@ -485,6 +485,12 @@ HandlerParam structure
 |format|string|The format used in the response. The default value is "grib2".|
 |projection|string|The coordinate projection used in the response.|
 
+`meteoParam`, `levelType` and `levelValue` do not select the models: every model of the
+allowed producers matching the time, area and origin time is returned, and the requested
+parameters and levels are passed on in the download URL, where the download service leaves
+out those the model does not have. A model which lacks some or all of the requested
+parameters is therefore still listed, with the parameters it has.
+
 The _UrlTemplate_ structure  contains the following attributes:
 
 UrlTemplate structure
