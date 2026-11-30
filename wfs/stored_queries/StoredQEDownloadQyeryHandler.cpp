@@ -888,7 +888,8 @@ std::shared_ptr<OGRGeometry> StoredQEDownloadQueryHandler::bbox_intersection(
       int last_err = CPLGetLastErrorNo();
       if (last_err != CPLE_None)
       {
-        throw Fmi::Exception(BCP, str(format("GDAL error: %1%") % last_err));
+        throw Fmi::Exception(BCP, str(format("GDAL error: %1%") % last_err))
+            .addParameter("GDAL error", CPLGetLastErrorMsg());
       }
     }
 

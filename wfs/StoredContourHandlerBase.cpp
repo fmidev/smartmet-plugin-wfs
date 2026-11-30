@@ -45,6 +45,7 @@
 #include <timeseries/TimeSeriesGeneratorOptions.h>
 #include <timeseries/TimeSeriesInclude.h>
 #include <timeseries/TimeSeriesTypes.h>
+#include <cpl_error.h>
 #include <cstdint>
 #include <cstdio>
 #include <exception>
@@ -601,6 +602,7 @@ bw::ContourQueryResultSet bw::StoredContourQueryHandler::getContours_gridEngine(
     if (sr.importFromURN(targetURN.c_str()) != OGRERR_NONE)
     {
       Fmi::Exception exception(BCP, "Invalid crs '" + targetURN + "'!");
+      exception.addParameter("GDAL error", CPLGetLastErrorMsg());
       exception.addParameter(WFS_EXCEPTION_CODE, WFS_OPERATION_PARSING_FAILED);
       throw exception;
     }

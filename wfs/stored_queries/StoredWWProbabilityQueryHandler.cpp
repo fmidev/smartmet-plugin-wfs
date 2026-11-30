@@ -26,6 +26,7 @@
 #include <spine/CRSRegistry.h>
 #include <spine/Parameter.h>
 #include <timeseries/TimeSeries.h>
+#include <cpl_error.h>
 #include <cstdint>
 #include <iomanip>
 #include <iostream>
@@ -500,6 +501,7 @@ void StoredWWProbabilityQueryHandler::query(const StoredQuery& query,
     if (sr.importFromURN(targetURN.c_str()) != OGRERR_NONE)
     {
       Fmi::Exception exception(BCP, "Invalid crs '" + requestedCRS + "'!");
+      exception.addParameter("GDAL error", CPLGetLastErrorMsg());
       exception.addParameter(WFS_EXCEPTION_CODE, WFS_OPERATION_PROCESSING_FAILED);
       throw exception;
     }
