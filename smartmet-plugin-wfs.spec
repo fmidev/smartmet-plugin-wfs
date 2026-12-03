@@ -3,7 +3,7 @@
 %define SPECNAME smartmet-plugin-%{DIRNAME}
 Summary: SmartMet WFS plugin
 Name: %{SPECNAME}
-Version: 26.12.2
+Version: 26.12.3
 Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
@@ -39,44 +39,44 @@ BuildRequires: xqilla-devel
 BuildRequires: openssl-devel
 BuildRequires: bzip2-devel
 BuildRequires: zlib-devel
-BuildRequires: smartmet-library-timeseries-devel >= 26.12.2
-BuildRequires: smartmet-library-spine-devel >= 26.12.2
-BuildRequires: smartmet-library-gis-devel >= 26.10.16
-BuildRequires: smartmet-library-trax-devel >= 26.12.2
-BuildRequires: smartmet-library-locus-devel >= 26.12.2
-BuildRequires: smartmet-library-macgyver-devel >= 26.12.2
-BuildRequires: smartmet-engine-contour-devel >= 26.10.16
-BuildRequires: smartmet-engine-geonames-devel >= 26.10.16
-BuildRequires: smartmet-engine-gis-devel >= 26.10.16
-BuildRequires: smartmet-engine-grid-devel >= 26.10.16
-BuildRequires: smartmet-engine-querydata-devel >= 26.11.5
-BuildRequires: smartmet-library-grid-content-devel >= 26.10.20
-BuildRequires: smartmet-library-grid-files-devel >= 26.10.20
+BuildRequires: smartmet-library-timeseries-devel >= 26.12.3
+BuildRequires: smartmet-library-spine-devel >= 26.12.3
+BuildRequires: smartmet-library-gis-devel >= 26.12.3
+BuildRequires: smartmet-library-trax-devel >= 26.12.3
+BuildRequires: smartmet-library-locus-devel >= 26.12.3
+BuildRequires: smartmet-library-macgyver-devel >= 26.12.3
+BuildRequires: smartmet-engine-contour-devel >= 26.12.3-2
+BuildRequires: smartmet-engine-geonames-devel >= 26.12.3-2
+BuildRequires: smartmet-engine-gis-devel >= 26.12.3
+BuildRequires: smartmet-engine-grid-devel >= 26.12.3
+BuildRequires: smartmet-engine-querydata-devel >= 26.12.3
+BuildRequires: smartmet-library-grid-content-devel >= 26.12.3
+BuildRequires: smartmet-library-grid-files-devel >= 26.12.3
 %if %{with observation}
-BuildRequires: smartmet-engine-observation-devel >= 26.12.2
+BuildRequires: smartmet-engine-observation-devel >= 26.12.3
 %endif
 Requires: ctpp2
 Requires: %{smartmet_fmt}
 Requires: libcurl
 Requires: jsoncpp
 Requires: zlib
-Requires: smartmet-library-locus >= 26.12.2
-Requires: smartmet-library-macgyver >= 26.12.2
-Requires: smartmet-library-spine >= 26.12.2
-Requires: smartmet-library-timeseries >= 26.12.2
-Requires: smartmet-library-gis >= 26.10.17
-Requires: smartmet-library-trax >= 26.12.2
-Requires: smartmet-engine-contour >= 26.10.17
-Requires: smartmet-engine-geonames >= 26.10.17
-Requires: smartmet-engine-gis >= 26.10.17
-Requires: smartmet-engine-grid >= 26.10.17
-Requires: smartmet-library-grid-content >= 26.10.20
-Requires: smartmet-library-grid-files >= 26.10.20
+Requires: smartmet-library-locus >= 26.12.3
+Requires: smartmet-library-macgyver >= 26.12.3
+Requires: smartmet-library-spine >= 26.12.3
+Requires: smartmet-library-timeseries >= 26.12.3
+Requires: smartmet-library-gis >= 26.12.3
+Requires: smartmet-library-trax >= 26.12.3
+Requires: smartmet-engine-contour >= 26.12.3-2
+Requires: smartmet-engine-geonames >= 26.12.3-2
+Requires: smartmet-engine-gis >= 26.12.3
+Requires: smartmet-engine-grid >= 26.12.3
+Requires: smartmet-library-grid-content >= 26.12.3
+Requires: smartmet-library-grid-files >= 26.12.3
 %if %{with observation}
-Requires: smartmet-engine-observation >= 26.12.2
+Requires: smartmet-engine-observation >= 26.12.3
 %endif
-Requires: smartmet-engine-querydata >= 26.11.5
-Requires: smartmet-server >= 26.10.17
+Requires: smartmet-engine-querydata >= 26.12.3
+Requires: smartmet-server >= 26.12.3
 Requires: xerces-c
 Requires: xqilla
 Requires: zlib
@@ -117,17 +117,17 @@ Obsoletes: smartmet-brainstorm-wfs-debuginfo < 16.11.1
 #TestRequires: smartmet-test-db >= 26.5.8
 #TestRequires: smartmet-test-data >= 26.8.26
 #TestRequires: smartmet-utils-devel >= 26.9.3
-#TestRequires: smartmet-library-macgyver >= 26.12.2
-#TestRequires: smartmet-library-gis >= 26.10.17
-#TestRequires: smartmet-library-newbase >= 26.12.2
+#TestRequires: smartmet-library-macgyver >= 26.12.3
+#TestRequires: smartmet-library-gis >= 26.12.3
+#TestRequires: smartmet-library-newbase >= 26.12.3
 #TestRequires: smartmet-library-spine-plugin-test >= 26.11.26
-#TestRequires: smartmet-engine-geonames >= 26.10.17
-#TestRequires: smartmet-engine-gis >= 26.10.17
-#TestRequires: smartmet-engine-querydata >= 26.11.5
+#TestRequires: smartmet-engine-geonames >= 26.12.3-2
+#TestRequires: smartmet-engine-gis >= 26.12.3
+#TestRequires: smartmet-engine-querydata >= 26.12.3
 %if %{with observation}
-#TestRequires: smartmet-engine-observation >= 26.12.2
+#TestRequires: smartmet-engine-observation >= 26.12.3
 %endif
-#TestRequires: smartmet-engine-grid >= 26.10.17
+#TestRequires: smartmet-engine-grid >= 26.12.3
 #TestRequires: valkey
 #TestRequires: smartmet-library-grid-files-test >= 26.10.20
 # Required by top level Makefile
@@ -139,10 +139,10 @@ SmartMet WFS plugin
 
 %package -n %{SPECNAME}-devel
 Summary: SmartMet WFS plugin development files
-Requires: smartmet-library-spine-devel >= 26.12.2
-Requires: smartmet-library-gis-devel >= 26.11.4
-Requires: smartmet-library-locus-devel >= 26.12.2
-Requires: smartmet-library-macgyver-devel >= 26.12.2
+Requires: smartmet-library-spine-devel >= 26.12.3
+Requires: smartmet-library-gis-devel >= 26.12.3
+Requires: smartmet-library-locus-devel >= 26.12.3
+Requires: smartmet-library-macgyver-devel >= 26.12.3
 Requires: %{SPECNAME} = %{version}-%{release}
 %description -n %{SPECNAME}-devel
 SmartMet WFS plugin development files (for building testsuite without rebuilding plugin)
@@ -176,6 +176,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/smartmet/plugin/wfs/request/*.h
 
 %changelog
+* Thu Dec 3 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.3-1.fmi
+- Repackaged due to the ABI change of the date library in macgyver
+
 * Wed Dec 2 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.2-1.fmi
 - Fixed a use after free in StoredQuery::get_param
 - Fixed the number of returned members in a multi-query GetFeature response, and
