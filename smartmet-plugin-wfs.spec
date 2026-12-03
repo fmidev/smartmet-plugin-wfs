@@ -4,7 +4,7 @@
 Summary: SmartMet WFS plugin
 Name: %{SPECNAME}
 Version: 26.12.3
-Release: 1%{?dist}.fmi
+Release: 2%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
 URL: https://github.com/fmidev/smartmet-plugin-wfs
@@ -44,7 +44,7 @@ BuildRequires: smartmet-library-spine-devel >= 26.12.3
 BuildRequires: smartmet-library-gis-devel >= 26.12.3
 BuildRequires: smartmet-library-trax-devel >= 26.12.3
 BuildRequires: smartmet-library-locus-devel >= 26.12.3
-BuildRequires: smartmet-library-macgyver-devel >= 26.12.3
+BuildRequires: smartmet-library-macgyver-devel >= 26.12.3-3
 BuildRequires: smartmet-engine-contour-devel >= 26.12.3-2
 BuildRequires: smartmet-engine-geonames-devel >= 26.12.3-2
 BuildRequires: smartmet-engine-gis-devel >= 26.12.3
@@ -61,7 +61,7 @@ Requires: libcurl
 Requires: jsoncpp
 Requires: zlib
 Requires: smartmet-library-locus >= 26.12.3
-Requires: smartmet-library-macgyver >= 26.12.3
+Requires: smartmet-library-macgyver >= 26.12.3-3
 Requires: smartmet-library-spine >= 26.12.3
 Requires: smartmet-library-timeseries >= 26.12.3
 Requires: smartmet-library-gis >= 26.12.3
@@ -117,7 +117,7 @@ Obsoletes: smartmet-brainstorm-wfs-debuginfo < 16.11.1
 #TestRequires: smartmet-test-db >= 26.5.8
 #TestRequires: smartmet-test-data >= 26.8.26
 #TestRequires: smartmet-utils-devel >= 26.9.3
-#TestRequires: smartmet-library-macgyver >= 26.12.3
+#TestRequires: smartmet-library-macgyver >= 26.12.3-3
 #TestRequires: smartmet-library-gis >= 26.12.3
 #TestRequires: smartmet-library-newbase >= 26.12.3
 #TestRequires: smartmet-library-spine-plugin-test >= 26.11.26
@@ -142,7 +142,7 @@ Summary: SmartMet WFS plugin development files
 Requires: smartmet-library-spine-devel >= 26.12.3
 Requires: smartmet-library-gis-devel >= 26.12.3
 Requires: smartmet-library-locus-devel >= 26.12.3
-Requires: smartmet-library-macgyver-devel >= 26.12.3
+Requires: smartmet-library-macgyver-devel >= 26.12.3-3
 Requires: %{SPECNAME} = %{version}-%{release}
 %description -n %{SPECNAME}-devel
 SmartMet WFS plugin development files (for building testsuite without rebuilding plugin)
@@ -176,6 +176,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/smartmet/plugin/wfs/request/*.h
 
 %changelog
+* Thu Dec 3 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.3-2.fmi
+- Rebuilt to include the ThreadPool, WorkQueue and WorkerPool fixes of macgyver 26.12.3-3
+
 * Thu Dec 3 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.3-1.fmi
 - Repackaged due to the ABI change of the date library in macgyver
 
