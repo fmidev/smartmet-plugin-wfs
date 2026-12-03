@@ -4,7 +4,7 @@
 Summary: SmartMet WFS plugin
 Name: %{SPECNAME}
 Version: 26.12.3
-Release: 2%{?dist}.fmi
+Release: 3%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
 URL: https://github.com/fmidev/smartmet-plugin-wfs
@@ -49,7 +49,7 @@ BuildRequires: smartmet-engine-contour-devel >= 26.12.3-2
 BuildRequires: smartmet-engine-geonames-devel >= 26.12.3-2
 BuildRequires: smartmet-engine-gis-devel >= 26.12.3
 BuildRequires: smartmet-engine-grid-devel >= 26.12.3
-BuildRequires: smartmet-engine-querydata-devel >= 26.12.3
+BuildRequires: smartmet-engine-querydata-devel >= 26.12.3-2
 BuildRequires: smartmet-library-grid-content-devel >= 26.12.3
 BuildRequires: smartmet-library-grid-files-devel >= 26.12.3
 %if %{with observation}
@@ -75,7 +75,7 @@ Requires: smartmet-library-grid-files >= 26.12.3
 %if %{with observation}
 Requires: smartmet-engine-observation >= 26.12.3
 %endif
-Requires: smartmet-engine-querydata >= 26.12.3
+Requires: smartmet-engine-querydata >= 26.12.3-2
 Requires: smartmet-server >= 26.12.3
 Requires: xerces-c
 Requires: xqilla
@@ -123,7 +123,7 @@ Obsoletes: smartmet-brainstorm-wfs-debuginfo < 16.11.1
 #TestRequires: smartmet-library-spine-plugin-test >= 26.11.26
 #TestRequires: smartmet-engine-geonames >= 26.12.3-2
 #TestRequires: smartmet-engine-gis >= 26.12.3
-#TestRequires: smartmet-engine-querydata >= 26.12.3
+#TestRequires: smartmet-engine-querydata >= 26.12.3-2
 %if %{with observation}
 #TestRequires: smartmet-engine-observation >= 26.12.3
 %endif
@@ -176,6 +176,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/smartmet/plugin/wfs/request/*.h
 
 %changelog
+* Thu Dec 3 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.3-3.fmi
+- Let cached WFS responses without a data version expire
+- Rebuilt for the engine-querydata API change
+
 * Thu Dec 3 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.3-2.fmi
 - Rebuilt to include the ThreadPool, WorkQueue and WorkerPool fixes of macgyver 26.12.3-3
 
