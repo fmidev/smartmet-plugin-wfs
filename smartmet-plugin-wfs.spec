@@ -4,7 +4,7 @@
 Summary: SmartMet WFS plugin
 Name: %{SPECNAME}
 Version: 26.12.3
-Release: 3%{?dist}.fmi
+Release: 4%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
 URL: https://github.com/fmidev/smartmet-plugin-wfs
@@ -41,13 +41,13 @@ BuildRequires: bzip2-devel
 BuildRequires: zlib-devel
 BuildRequires: smartmet-library-timeseries-devel >= 26.12.3
 BuildRequires: smartmet-library-spine-devel >= 26.12.3
-BuildRequires: smartmet-library-gis-devel >= 26.12.3
+BuildRequires: smartmet-library-gis-devel >= 26.12.3-2
 BuildRequires: smartmet-library-trax-devel >= 26.12.3
 BuildRequires: smartmet-library-locus-devel >= 26.12.3
 BuildRequires: smartmet-library-macgyver-devel >= 26.12.3-3
 BuildRequires: smartmet-engine-contour-devel >= 26.12.3-2
 BuildRequires: smartmet-engine-geonames-devel >= 26.12.3-2
-BuildRequires: smartmet-engine-gis-devel >= 26.12.3
+BuildRequires: smartmet-engine-gis-devel >= 26.12.3-3
 BuildRequires: smartmet-engine-grid-devel >= 26.12.3
 BuildRequires: smartmet-engine-querydata-devel >= 26.12.3-2
 BuildRequires: smartmet-library-grid-content-devel >= 26.12.3
@@ -64,11 +64,11 @@ Requires: smartmet-library-locus >= 26.12.3
 Requires: smartmet-library-macgyver >= 26.12.3-3
 Requires: smartmet-library-spine >= 26.12.3
 Requires: smartmet-library-timeseries >= 26.12.3
-Requires: smartmet-library-gis >= 26.12.3
+Requires: smartmet-library-gis >= 26.12.3-2
 Requires: smartmet-library-trax >= 26.12.3
 Requires: smartmet-engine-contour >= 26.12.3-2
 Requires: smartmet-engine-geonames >= 26.12.3-2
-Requires: smartmet-engine-gis >= 26.12.3
+Requires: smartmet-engine-gis >= 26.12.3-3
 Requires: smartmet-engine-grid >= 26.12.3
 Requires: smartmet-library-grid-content >= 26.12.3
 Requires: smartmet-library-grid-files >= 26.12.3
@@ -118,11 +118,11 @@ Obsoletes: smartmet-brainstorm-wfs-debuginfo < 16.11.1
 #TestRequires: smartmet-test-data >= 26.8.26
 #TestRequires: smartmet-utils-devel >= 26.9.3
 #TestRequires: smartmet-library-macgyver >= 26.12.3-3
-#TestRequires: smartmet-library-gis >= 26.12.3
+#TestRequires: smartmet-library-gis >= 26.12.3-2
 #TestRequires: smartmet-library-newbase >= 26.12.3
 #TestRequires: smartmet-library-spine-plugin-test >= 26.11.26
 #TestRequires: smartmet-engine-geonames >= 26.12.3-2
-#TestRequires: smartmet-engine-gis >= 26.12.3
+#TestRequires: smartmet-engine-gis >= 26.12.3-3
 #TestRequires: smartmet-engine-querydata >= 26.12.3-2
 %if %{with observation}
 #TestRequires: smartmet-engine-observation >= 26.12.3
@@ -140,7 +140,7 @@ SmartMet WFS plugin
 %package -n %{SPECNAME}-devel
 Summary: SmartMet WFS plugin development files
 Requires: smartmet-library-spine-devel >= 26.12.3
-Requires: smartmet-library-gis-devel >= 26.12.3
+Requires: smartmet-library-gis-devel >= 26.12.3-2
 Requires: smartmet-library-locus-devel >= 26.12.3
 Requires: smartmet-library-macgyver-devel >= 26.12.3-3
 Requires: %{SPECNAME} = %{version}-%{release}
@@ -176,6 +176,12 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/smartmet/plugin/wfs/request/*.h
 
 %changelog
+* Thu Dec 3 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.3-4.fmi
+- Stored query parameter, XML request and feature id fixes
+- Pass the requested origin time to grid forecast and contour queries, filter grid levels by levelValue
+- Report contouring errors instead of skipping the time step
+- Escape request and data strings in the WFS templates
+
 * Thu Dec 3 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.3-3.fmi
 - Let cached WFS responses without a data version expire
 - Rebuilt for the engine-querydata API change
