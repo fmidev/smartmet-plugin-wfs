@@ -4,7 +4,7 @@
 Summary: SmartMet WFS plugin
 Name: %{SPECNAME}
 Version: 26.12.4
-Release: 2%{?dist}.fmi
+Release: 3%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
 URL: https://github.com/fmidev/smartmet-plugin-wfs
@@ -176,6 +176,8 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/smartmet/wfs/*.c2t
 %{_datadir}/smartmet/wfs/XMLGrammarPool.dump
 %{_datadir}/smartmet/wfs/XMLSchemas.cache
+%dir %{_datadir}/smartmet/config-schema
+%{_datadir}/smartmet/config-schema/plugins.wfs.json
 
 %files -n %{SPECNAME}-devel
 %{_libdir}/libsmartmet-plugin-wfs.a
@@ -183,6 +185,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/smartmet/plugin/wfs/request/*.h
 
 %changelog
+* Fri Dec 04 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.4-3.fmi
+- Added a schema of the configuration settings, installed as /usr/share/smartmet/config-schema/plugins.wfs.json
+
 * Fri Dec 4 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.4-2.fmi
 - Rebuilt for the grid-content and grid engine ABI changes
 

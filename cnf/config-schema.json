@@ -1,0 +1,435 @@
+{
+  "schema": "smartmet-config-schema/1",
+  "module": "plugins.wfs",
+  "package": "smartmet-plugin-wfs",
+  "format": "libconfig",
+  "doc": "WFS plugin: OGC Web Feature Service 2.0 with stored queries. The stored query files in storedQueryConfigDirs, the feature descriptions in featuresDir and a separate capabilitiesConfig file are not part of this schema.",
+  "defs": {
+    "mlString": {
+      "type": "oneOf",
+      "doc": "A string for the default language, or a group of strings by language which must include the default (first) language.",
+      "options": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "group",
+          "map": {
+            "node": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "mlStringArray": {
+      "type": "group",
+      "doc": "Arrays of strings by language, all of the same size; the default (first) language is required.",
+      "map": {
+        "node": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "group",
+      "doc": "Service metadata of GetCapabilities. Unknown settings are reported at startup.",
+      "settings": {
+        "title": {
+          "$ref": "mlString"
+        },
+        "abstract": {
+          "$ref": "mlString"
+        },
+        "fees": {
+          "$ref": "mlString"
+        },
+        "providerName": {
+          "$ref": "mlString"
+        },
+        "providerSite": {
+          "$ref": "mlString"
+        },
+        "accessConstraints": {
+          "$ref": "mlString"
+        },
+        "onlineResource": {
+          "$ref": "mlString"
+        },
+        "contactInstructions": {
+          "$ref": "mlString"
+        },
+        "keywords": {
+          "$ref": "mlStringArray"
+        },
+        "phone": {
+          "type": "group",
+          "settings": {
+            "voice": {
+              "$ref": "mlString"
+            },
+            "fax": {
+              "$ref": "mlString"
+            }
+          }
+        },
+        "address": {
+          "type": "group",
+          "settings": {
+            "deliveryPoint": {
+              "$ref": "mlString"
+            },
+            "city": {
+              "$ref": "mlString"
+            },
+            "area": {
+              "$ref": "mlString"
+            },
+            "postalCode": {
+              "$ref": "mlString"
+            },
+            "country": {
+              "$ref": "mlString"
+            },
+            "email": {
+              "$ref": "mlString"
+            }
+          }
+        },
+        "outputFormats": {
+          "type": "oneOf",
+          "options": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "doc": "Supported output formats; an empty array is refused."
+        }
+      }
+    }
+  },
+  "root": {
+    "type": "group",
+    "settings": {
+      "url": {
+        "type": "string",
+        "default": "/wfs",
+        "doc": "Base URL; language specific URLs <url>/<language> are added too."
+      },
+      "languages": {
+        "type": "oneOf",
+        "options": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ],
+        "mandatory": true,
+        "doc": "Supported languages; the first is the default."
+      },
+      "locale": {
+        "type": "string",
+        "defaultDoc": "guessed from the environment"
+      },
+      "storedQueryConfigDirs": {
+        "type": "oneOf",
+        "options": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ],
+        "mandatory": true,
+        "format": "path",
+        "pathBase": "file-dir",
+        "doc": "Directories of the stored query configuration files (*.conf not starting with . or #), relative to this file. The stored query files are not part of this schema."
+      },
+      "storedQueryTemplateDir": {
+        "type": "string",
+        "default": "/usr/share/smartmet/wfs",
+        "format": "path",
+        "pathBase": "file-dir",
+        "doc": "Directory of the CTPP2 templates."
+      },
+      "featuresDir": {
+        "type": "string",
+        "mandatory": true,
+        "format": "path",
+        "pathBase": "file-dir",
+        "doc": "Directory of the feature description files (*.conf); they are not part of this schema."
+      },
+      "xmlGrammarPoolDump": {
+        "type": "oneOf",
+        "options": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ],
+        "mandatory": true,
+        "format": "path",
+        "pathBase": "file-dir",
+        "doc": "Xerces-C XML grammar pool dump; the first existing file is used."
+      },
+      "serializedXmlSchemas": {
+        "type": "string",
+        "default": "",
+        "format": "path",
+        "pathBase": "file-dir",
+        "doc": "Serialized XML schemas used when the grammar pool does not resolve a schema."
+      },
+      "capabilitiesConfig": {
+        "type": "oneOf",
+        "doc": "Service metadata of GetCapabilities: a group, or the name of a separate file (relative to this file) with the settings at its top level.",
+        "options": [
+          {
+            "type": "string",
+            "format": "path",
+            "pathBase": "file-dir"
+          },
+          {
+            "$ref": "capabilities"
+          }
+        ]
+      },
+      "getCapabilitiesTemplate": {
+        "type": "string",
+        "mandatory": true,
+        "doc": "GetCapabilities CTPP2 template, relative to storedQueryTemplateDir unless absolute."
+      },
+      "listStoredQueriesTemplate": {
+        "type": "string",
+        "mandatory": true,
+        "doc": "ListStoredQueries CTPP2 template, relative to storedQueryTemplateDir unless absolute."
+      },
+      "describeStoredQueriesTemplate": {
+        "type": "string",
+        "mandatory": true,
+        "doc": "DescribeStoredQueries CTPP2 template, relative to storedQueryTemplateDir unless absolute."
+      },
+      "featureTypeTemplate": {
+        "type": "string",
+        "mandatory": true,
+        "doc": "DescribeFeatureType CTPP2 template, relative to storedQueryTemplateDir unless absolute."
+      },
+      "exceptionTemplate": {
+        "type": "string",
+        "mandatory": true,
+        "doc": "Exception report CTPP2 template, relative to storedQueryTemplateDir unless absolute."
+      },
+      "ctppDumpTemplate": {
+        "type": "string",
+        "mandatory": true,
+        "doc": "Debug output CTPP2 template, relative to storedQueryTemplateDir unless absolute."
+      },
+      "getFeatureById": {
+        "type": "string",
+        "default": "urn:ogc:def:query:OGC-WFS::GetFeatureById",
+        "doc": "Stored query id of GetFeatureById."
+      },
+      "geoserverConnStr": {
+        "type": "string",
+        "default": "",
+        "secret": true,
+        "doc": "PostGIS connection string of the GeoServer stored queries (dbname=... user=... password=... host=...); empty for no connection."
+      },
+      "cacheSize": {
+        "type": "int",
+        "default": 100,
+        "min": 0,
+        "doc": "Size of the stored query response cache."
+      },
+      "maxTimes": {
+        "type": "int",
+        "default": 50000,
+        "min": 0,
+        "doc": "Maximum number of time steps in a request; 0 for no limit."
+      },
+      "maxStoredQueries": {
+        "type": "int",
+        "default": 20,
+        "min": 0,
+        "doc": "Maximum number of stored queries in one request."
+      },
+      "defaultExpiresSeconds": {
+        "type": "int",
+        "default": 60,
+        "unit": "seconds"
+      },
+      "validateXmlOutput": {
+        "type": "bool",
+        "default": false,
+        "doc": "Validate responses against the XML schemas."
+      },
+      "failOnValidateErrors": {
+        "type": "bool",
+        "default": false
+      },
+      "httpProxy": {
+        "type": "string",
+        "default": "",
+        "doc": "Proxy for XML schema downloads when validating."
+      },
+      "noProxy": {
+        "type": "string",
+        "default": ""
+      },
+      "enableDemoQueries": {
+        "type": "bool",
+        "default": false
+      },
+      "enableTestQueries": {
+        "type": "bool",
+        "default": false
+      },
+      "enableConfigurationPolling": {
+        "type": "bool",
+        "default": false,
+        "doc": "Reload the plugin when the configuration changes."
+      },
+      "silence_init_warnings": {
+        "type": "bool",
+        "default": false
+      },
+      "case_sensitive_params": {
+        "type": "bool",
+        "default": false,
+        "doc": "Compare stored query parameter names case sensitively."
+      },
+      "storedQueryRestrictions": {
+        "type": "bool",
+        "default": true,
+        "doc": "Apply the restrictions of the stored queries."
+      },
+      "fallbackEncoding": {
+        "type": "oneOf",
+        "doc": "Fallback character encoding by language (ISO-8859-1 if not set).",
+        "options": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "group",
+            "map": {
+              "node": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "hosts": {
+        "type": "list",
+        "doc": "Host specific settings of download links.",
+        "items": {
+          "type": "group",
+          "settings": {
+            "server": {
+              "type": "string",
+              "mandatory": true,
+              "doc": "Requested host name."
+            },
+            "wms": {
+              "type": "string",
+              "default": "wms.fmi.fi",
+              "doc": "Host of WMS downloads."
+            },
+            "keep_apikey": {
+              "type": "bool",
+              "default": true,
+              "doc": "Keep the API key in generated links."
+            }
+          }
+        }
+      },
+      "typename-storedquery-mapping": {
+        "type": "list",
+        "doc": "Stored queries of feature type names; items without both settings are skipped.",
+        "items": {
+          "type": "group",
+          "settings": {
+            "type_name": {
+              "type": "string"
+            },
+            "stored_queries": {
+              "type": "string",
+              "doc": "Stored query ids."
+            }
+          }
+        }
+      },
+      "debugLevel": {
+        "type": "int",
+        "default": 1,
+        "min": 0
+      },
+      "fallback_hostname": {
+        "type": "string",
+        "default": "localhost"
+      },
+      "fallback_protocol": {
+        "type": "string",
+        "default": "http"
+      },
+      "primaryForecastSource": {
+        "type": "string",
+        "default": "querydata",
+        "doc": "querydata or grid."
+      },
+      "gridengine_disabled": {
+        "type": "bool",
+        "default": false
+      },
+      "lockedTimeStamp": {
+        "type": "string",
+        "doc": "Fixed current time for tests."
+      },
+      "parallelInit": {
+        "type": "int",
+        "default": 0,
+        "doc": "Initialize the stored query handlers in parallel when nonzero."
+      },
+      "cacheTimeConstant": {
+        "type": "int",
+        "removed": "no longer read since smartmet-plugin-wfs 26.10.17 (the value was never used)"
+      },
+      "admin": {
+        "type": "group",
+        "removed": "no longer read since smartmet-plugin-wfs 24.11.8-2: the WFS admin requests are registered with the server's admin handler, which uses the server's admin credentials",
+        "settings": {
+          "admin": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string",
+            "secret": true
+          }
+        }
+      }
+    }
+  }
+}
