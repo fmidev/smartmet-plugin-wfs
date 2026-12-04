@@ -144,6 +144,13 @@ Requires: smartmet-library-gis-devel >= 26.12.3-2
 Requires: smartmet-library-locus-devel >= 26.12.3
 Requires: smartmet-library-macgyver-devel >= 26.12.3-3
 Requires: %{SPECNAME} = %{version}-%{release}
+Requires: smartmet-library-newbase-devel
+Requires: smartmet-library-timeseries-devel
+Requires: xerces-c-devel
+Requires: xqilla-devel
+Requires: ctpp2-devel
+Requires: jsoncpp-devel
+Requires: %{smartmet_boost}-devel
 %description -n %{SPECNAME}-devel
 SmartMet WFS plugin development files (for building testsuite without rebuilding plugin)
 
