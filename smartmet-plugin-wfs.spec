@@ -3,8 +3,8 @@
 %define SPECNAME smartmet-plugin-%{DIRNAME}
 Summary: SmartMet WFS plugin
 Name: %{SPECNAME}
-Version: 26.12.3
-Release: 4%{?dist}.fmi
+Version: 26.12.4
+Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
 URL: https://github.com/fmidev/smartmet-plugin-wfs
@@ -50,8 +50,8 @@ BuildRequires: smartmet-engine-geonames-devel >= 26.12.3-2
 BuildRequires: smartmet-engine-gis-devel >= 26.12.3-3
 BuildRequires: smartmet-engine-grid-devel >= 26.12.3
 BuildRequires: smartmet-engine-querydata-devel >= 26.12.3-2
-BuildRequires: smartmet-library-grid-content-devel >= 26.12.3
-BuildRequires: smartmet-library-grid-files-devel >= 26.12.3
+BuildRequires: smartmet-library-grid-content-devel >= 26.12.4
+BuildRequires: smartmet-library-grid-files-devel >= 26.12.4
 %if %{with observation}
 BuildRequires: smartmet-engine-observation-devel >= 26.12.3
 %endif
@@ -70,8 +70,8 @@ Requires: smartmet-engine-contour >= 26.12.3-2
 Requires: smartmet-engine-geonames >= 26.12.3-2
 Requires: smartmet-engine-gis >= 26.12.3-3
 Requires: smartmet-engine-grid >= 26.12.3
-Requires: smartmet-library-grid-content >= 26.12.3
-Requires: smartmet-library-grid-files >= 26.12.3
+Requires: smartmet-library-grid-content >= 26.12.4
+Requires: smartmet-library-grid-files >= 26.12.4
 %if %{with observation}
 Requires: smartmet-engine-observation >= 26.12.3
 %endif
@@ -176,6 +176,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/smartmet/plugin/wfs/request/*.h
 
 %changelog
+* Fri Dec 4 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.4-1.fmi
+- Repackaged due to grid-files and grid-content ABI changes
+
 * Thu Dec 3 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.3-4.fmi
 - Stored query parameter, XML request and feature id fixes
 - Pass the requested origin time to grid forecast and contour queries, filter grid levels by levelValue
