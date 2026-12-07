@@ -3,8 +3,8 @@
 %define SPECNAME smartmet-plugin-%{DIRNAME}
 Summary: SmartMet WFS plugin
 Name: %{SPECNAME}
-Version: 26.12.4
-Release: 4%{?dist}.fmi
+Version: 26.12.7
+Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
 URL: https://github.com/fmidev/smartmet-plugin-wfs
@@ -176,7 +176,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/smartmet/wfs/*.c2t
 %{_datadir}/smartmet/wfs/XMLGrammarPool.dump
 %{_datadir}/smartmet/wfs/XMLSchemas.cache
-%dir %{_datadir}/smartmet/config-schema
+%dir %attr(0755,root,root) %{_datadir}/smartmet/config-schema
 %{_datadir}/smartmet/config-schema/plugins.wfs.json
 
 %files -n %{SPECNAME}-devel
@@ -185,6 +185,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/smartmet/plugin/wfs/request/*.h
 
 %changelog
+* Mon Dec 7 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.7-1.fmi
+- The shared directory /usr/share/smartmet/config-schema is always packaged with mode 0755: the packages disagreed on the mode and could not be installed together
+
 * Fri Dec 04 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.4-4.fmi
 - The configuration schema is in the source tarball (make rpm failed without it)
 
