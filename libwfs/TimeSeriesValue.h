@@ -42,7 +42,7 @@ class TimeSeriesValue
         if (*val == static_cast<int>(m_missingValue))
           return m_missingText;
         else
-          return std::to_string(*val);
+          return Fmi::to_string(*val);
       }
       else if (const std::string* val = boost::get<std::string>(&value))
       {
