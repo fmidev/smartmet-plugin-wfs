@@ -17,6 +17,7 @@
 #include "request/GetFeature.h"
 #include "request/GetPropertyValue.h"
 #include "request/ListStoredQueries.h"
+#include <grid-content/dataServer/definition/ServiceResults.h>
 #include <boost/algorithm/string.hpp>
 #include <boost/bind/bind.hpp>
 #include <boost/format.hpp>
@@ -788,6 +789,10 @@ void PluginImpl::realRequestHandler(SmartMet::Spine::Reactor& /* theReactor */,
 
     Fmi::DateTime t_now = Fmi::SecondClock::universal_time();
 
+    // A failed grid data request leaves the response without data that may still become
+    // readable (for example a grid file not mounted yet): clients must not keep it
+    const auto data_errors = SmartMet::DataServer::getDataErrorCount();
+
     try
     {
       std::ostringstream output;
@@ -826,7 +831,14 @@ void PluginImpl::realRequestHandler(SmartMet::Spine::Reactor& /* theReactor */,
         throw exception;
       }
 
-      if (status == SmartMet::Spine::HTTP::ok)
+      if (status == SmartMet::Spine::HTTP::ok &&
+          SmartMet::DataServer::getDataErrorCount() != data_errors)
+      {
+        theResponse.setHeader("Cache-Control", "no-cache");
+        theResponse.setHeader("Last-Modified", tformat->format(t_now));
+        theResponse.setHeader("Access-Control-Allow-Origin", "*");
+      }
+      else if (status == SmartMet::Spine::HTTP::ok)
       {
         std::string cachecontrol = "public, max-age=" + Fmi::to_string(expires_seconds);
         std::string expiration = tformat->format(t_expires);

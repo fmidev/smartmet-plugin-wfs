@@ -9,6 +9,7 @@
 #include "XmlError.h"
 #include "XmlUtils.h"
 #include <boost/format.hpp>
+#include <grid-content/dataServer/definition/ServiceResults.h>
 #include <macgyver/Cancellation.h>
 #include <macgyver/Exception.h>
 #include <macgyver/StringConversion.h>
@@ -632,11 +633,15 @@ bool GetPropertyValue::collect_query_responses(std::vector<std::string>& query_r
       else
       {
         std::ostringstream result_stream;
+        const auto data_errors = SmartMet::DataServer::getDataErrorCount();
         query_ptr->execute(result_stream, get_language(), get_hostname());
         const std::string result = result_stream.str();
 
-        // Do not cache too large responses, the cache size is a number of responses
-        if (result.size() <= max_cached_response_size)
+        // Do not cache too large responses, the cache size is a number of responses. Nor
+        // responses lacking grid data that may still become readable (for example a grid file
+        // not mounted yet): the cache key changes only with a new generation.
+        if (result.size() <= max_cached_response_size &&
+            SmartMet::DataServer::getDataErrorCount() == data_errors)
           query_cache.insert(query_ptr->get_cache_key(), result);
 
         add_query_responses(query_responses, result);
