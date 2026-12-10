@@ -2,14 +2,34 @@
 #include "BStream.h"
 #include <macgyver/Base64.h>
 #include <macgyver/Exception.h>
-#include <openssl/sha.h>
+#include <openssl/evp.h>
 #include <cstdint>
 #include <cstring>
+#include <memory>
 #include <sstream>
 #include <utility>
 
 using SmartMet::Plugin::WFS::FeatureID;
 using SmartMet::Spine::Value;
+
+namespace
+{
+constexpr std::size_t kSha1Length = 20;
+
+// SHA1 of the magic prefix and the data with the EVP interface (SHA1_* is deprecated in OpenSSL 3)
+std::string sha1_digest(const char* magic, const std::string& data)
+{
+  std::unique_ptr<EVP_MD_CTX, decltype(&EVP_MD_CTX_free)> ctx(EVP_MD_CTX_new(), &EVP_MD_CTX_free);
+  unsigned char md[EVP_MAX_MD_SIZE];
+  unsigned int len = 0;
+  if (!ctx || EVP_DigestInit_ex(ctx.get(), EVP_sha1(), nullptr) != 1 ||
+      EVP_DigestUpdate(ctx.get(), magic, strlen(magic)) != 1 ||
+      EVP_DigestUpdate(ctx.get(), data.c_str(), data.length()) != 1 ||
+      EVP_DigestFinal_ex(ctx.get(), md, &len) != 1)
+    throw Fmi::Exception(BCP, "SHA1 digest calculation failed");
+  return {md, md + len};
+}
+}  // namespace
 
 namespace bw = SmartMet::Plugin::WFS;
 
@@ -64,7 +84,7 @@ std::shared_ptr<FeatureID> FeatureID::create_from_id(const std::string& id)
     }
 
     std::string raw_id = Fmi::Base64::decode(tmp.str());
-    if (raw_id.length() < SHA_DIGEST_LENGTH + 1)
+    if (raw_id.length() < kSha1Length + 1)
     {
       std::ostringstream msg;
       msg << "SmartMet::Plugin::WFS::FeatureID::create_feature_id(): invalid feature id '" << id
@@ -72,17 +92,10 @@ std::shared_ptr<FeatureID> FeatureID::create_from_id(const std::string& id)
       throw Fmi::Exception(BCP, msg.str());
     }
 
-    const std::string sha = raw_id.substr(0, SHA_DIGEST_LENGTH);
-    raw_id = raw_id.substr(SHA_DIGEST_LENGTH);
+    const std::string sha = raw_id.substr(0, kSha1Length);
+    raw_id = raw_id.substr(kSha1Length);
 
-    unsigned char md[SHA_DIGEST_LENGTH];
-    SHA_CTX ctx;
-    SHA1_Init(&ctx);
-    SHA1_Update(&ctx, magic, strlen(magic));
-    SHA1_Update(&ctx, raw_id.c_str(), raw_id.length());
-    SHA1_Final(md, &ctx);
-
-    auto result_sha = std::string(md, md + SHA_DIGEST_LENGTH);
+    const auto result_sha = sha1_digest(magic, raw_id);
     if (result_sha != sha)
     {
       std::ostringstream msg;
@@ -148,14 +161,7 @@ std::string FeatureID::get_id() const
     stream.put_value_map(params);
 
     const std::string raw_data = stream.raw_data();
-    unsigned char md[20];
-    SHA_CTX ctx;
-    SHA1_Init(&ctx);
-    SHA1_Update(&ctx, magic, strlen(magic));
-    SHA1_Update(&ctx, raw_data.c_str(), raw_data.length());
-    SHA1_Final(md, &ctx);
-
-    std::string raw_id(md, md + 20);
+    std::string raw_id = sha1_digest(magic, raw_data);
     raw_id += raw_data;
 
     const std::string id = Fmi::Base64::encode(raw_id);
