@@ -3,8 +3,8 @@
 %define SPECNAME smartmet-plugin-%{DIRNAME}
 Summary: SmartMet WFS plugin
 Name: %{SPECNAME}
-Version: 26.12.8
-Release: 2%{?dist}.fmi
+Version: 26.12.10
+Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
 URL: https://github.com/fmidev/smartmet-plugin-wfs
@@ -50,7 +50,7 @@ BuildRequires: smartmet-engine-geonames-devel >= 26.12.3-2
 BuildRequires: smartmet-engine-gis-devel >= 26.12.3-3
 BuildRequires: smartmet-engine-grid-devel >= 26.12.4-2
 BuildRequires: smartmet-engine-querydata-devel >= 26.12.3-2
-BuildRequires: smartmet-library-grid-content-devel >= 26.12.4-3
+BuildRequires: smartmet-library-grid-content-devel >= 26.12.10-1
 BuildRequires: smartmet-library-grid-files-devel >= 26.12.4
 %if %{with observation}
 BuildRequires: smartmet-engine-observation-devel >= 26.12.3
@@ -70,7 +70,7 @@ Requires: smartmet-engine-contour >= 26.12.3-2
 Requires: smartmet-engine-geonames >= 26.12.3-2
 Requires: smartmet-engine-gis >= 26.12.3-3
 Requires: smartmet-engine-grid >= 26.12.4-2
-Requires: smartmet-library-grid-content >= 26.12.4-3
+Requires: smartmet-library-grid-content >= 26.12.10-1
 Requires: smartmet-library-grid-files >= 26.12.4
 %if %{with observation}
 Requires: smartmet-engine-observation >= 26.12.3
@@ -185,6 +185,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/smartmet/plugin/wfs/request/*.h
 
 %changelog
+* Thu Dec 10 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.10-1.fmi
+- Do not cache query results or responses lacking grid data because a data server request failed
+
 * Tue Dec 8 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.8-2.fmi
 - Integer time series values are formatted with Fmi::to_string, which is about five times faster than std::to_string on RHEL8
 
