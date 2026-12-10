@@ -702,7 +702,15 @@ void bw::StoredQueryMap::directory_monitor_thread_proc()
 	    << ": [WFS] SmartMet::Plugin::WFS::StoredQueryMap::directory_monitor_proc started"
 	    << std::endl;
 
-  directory_monitor.run();
+  // This is a separate thread: an exception escaping it would terminate the server
+  try
+  {
+    directory_monitor.run();
+  }
+  catch (...)
+  {
+    Fmi::Exception::Trace(BCP, "Stored query directory monitor failed").printError();
+  }
 
   std::cout << SmartMet::Spine::log_time_str()
 	    << ": [WFS] SmartMet::Plugin::WFS::StoredQueryMap::directory_monitor_proc ended"

@@ -55,6 +55,34 @@ namespace ba = boost::algorithm;
 namespace bl = boost::lambda;
 namespace ph = boost::placeholders;
 
+namespace
+{
+// A connection string for error messages: the password is not shown
+std::string maskPassword(const std::string& conn)
+{
+  std::string ret = conn;
+  // key=value form
+  const std::string key = "password=";
+  auto pos = ret.find(key);
+  if (pos != std::string::npos)
+  {
+    const auto start = pos + key.size();
+    const auto end = ret.find(' ', start);
+    ret.replace(start, (end == std::string::npos ? ret.size() : end) - start, "***");
+  }
+  // postgresql://user:password@host form
+  const auto scheme = ret.find("://");
+  const auto at = ret.find('@');
+  if (scheme != std::string::npos && at != std::string::npos && at > scheme)
+  {
+    const auto colon = ret.find(':', scheme + 3);
+    if (colon != std::string::npos && colon < at)
+      ret.replace(colon + 1, at - colon - 1, "***");
+  }
+  return ret;
+}
+}  // namespace
+
 struct PluginImpl::RequestResult
 {
   SmartMet::Spine::HTTP::Status status{SmartMet::Spine::HTTP::not_a_status};
@@ -324,7 +352,7 @@ void PluginImpl::init_geo_server_access()
     catch (...)
     {
       Fmi::Exception exception(BCP, "Failed to connect to GeoServer!", nullptr);
-      exception.addParameter("Connection string", itsConfig.get_geoserver_conn_string());
+      exception.addParameter("Connection string", maskPassword(itsConfig.get_geoserver_conn_string()));
       throw exception;
     }
   }

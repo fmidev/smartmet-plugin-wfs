@@ -187,6 +187,8 @@ rm -rf $RPM_BUILD_ROOT
 %changelog
 * Thu Dec 10 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.10-2.fmi
 - Feature ids use the OpenSSL EVP interface (SHA1_* is deprecated in OpenSSL 3); the ids are unchanged
+- An exception in the stored query directory monitor no longer terminates the server
+- Connection error messages do not show the database password
 
 * Thu Dec 10 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.10-1.fmi
 - Do not cache query results or responses lacking grid data because a data server request failed
