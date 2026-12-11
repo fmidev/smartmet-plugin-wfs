@@ -33,6 +33,10 @@ class FeatureID
             unsigned seq_id = 0);
 
   virtual ~FeatureID();
+  FeatureID(const FeatureID&) = default;
+  FeatureID& operator=(const FeatureID&) = default;
+  FeatureID(FeatureID&&) = default;
+  FeatureID& operator=(FeatureID&&) = default;
 
   /**
    *   @brief Restore FeatureID from string earlier returned by method get_id().

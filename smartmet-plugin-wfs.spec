@@ -3,8 +3,8 @@
 %define SPECNAME smartmet-plugin-%{DIRNAME}
 Summary: SmartMet WFS plugin
 Name: %{SPECNAME}
-Version: 26.12.10
-Release: 2%{?dist}.fmi
+Version: 26.12.11
+Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
 URL: https://github.com/fmidev/smartmet-plugin-wfs
@@ -44,7 +44,7 @@ BuildRequires: smartmet-library-spine-devel >= 26.12.3
 BuildRequires: smartmet-library-gis-devel >= 26.12.3-2
 BuildRequires: smartmet-library-trax-devel >= 26.12.3
 BuildRequires: smartmet-library-locus-devel >= 26.12.3
-BuildRequires: smartmet-library-macgyver-devel >= 26.12.3-3
+BuildRequires: smartmet-library-macgyver-devel >= 26.12.11
 BuildRequires: smartmet-engine-contour-devel >= 26.12.3-2
 BuildRequires: smartmet-engine-geonames-devel >= 26.12.3-2
 BuildRequires: smartmet-engine-gis-devel >= 26.12.3-3
@@ -61,7 +61,7 @@ Requires: libcurl
 Requires: jsoncpp
 Requires: zlib
 Requires: smartmet-library-locus >= 26.12.3
-Requires: smartmet-library-macgyver >= 26.12.3-3
+Requires: smartmet-library-macgyver >= 26.12.11
 Requires: smartmet-library-spine >= 26.12.3
 Requires: smartmet-library-timeseries >= 26.12.3
 Requires: smartmet-library-gis >= 26.12.3-2
@@ -142,7 +142,7 @@ Summary: SmartMet WFS plugin development files
 Requires: smartmet-library-spine-devel >= 26.12.3
 Requires: smartmet-library-gis-devel >= 26.12.3-2
 Requires: smartmet-library-locus-devel >= 26.12.3
-Requires: smartmet-library-macgyver-devel >= 26.12.3-3
+Requires: smartmet-library-macgyver-devel >= 26.12.11
 Requires: %{SPECNAME} = %{version}-%{release}
 Requires: smartmet-library-newbase-devel
 Requires: smartmet-library-timeseries-devel
@@ -185,10 +185,12 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/smartmet/plugin/wfs/request/*.h
 
 %changelog
-* Thu Dec 10 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.10-2.fmi
+* Fri Dec 11 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.11-1.fmi
 - Feature ids use the OpenSSL EVP interface (SHA1_* is deprecated in OpenSSL 3); the ids are unchanged
 - An exception in the stored query directory monitor no longer terminates the server
 - Connection error messages do not show the database password
+- Removed redundant destructor declarations
+- Default copy and move operations for FeatureID
 
 * Thu Dec 10 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.10-1.fmi
 - Do not cache query results or responses lacking grid data because a data server request failed

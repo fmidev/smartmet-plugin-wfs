@@ -40,8 +40,6 @@ class ArrayParameterTemplate : public ParameterTemplateBase
                          std::size_t max_size = 999,
 			 bool silent = false);
 
-  ~ArrayParameterTemplate() override = default;
-
   const std::vector<ParameterTemplateItem>& get_items() const { return items; }
   std::size_t get_num_items() const { return items.size(); }
   const ParameterTemplateItem& get_item(std::size_t ind) const { return items.at(ind); }

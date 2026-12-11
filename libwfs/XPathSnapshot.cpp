@@ -16,7 +16,6 @@ namespace
 struct ParserFilter : public DOMLSParserFilter
 {
   ParserFilter() = default;
-  ~ParserFilter() override = default;
   FilterAction acceptNode(DOMNode* node) override
   {
     try
