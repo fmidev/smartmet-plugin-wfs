@@ -248,8 +248,13 @@ void ErrorResponseGenerator::add_http_request_info(CTPP::CDT& hash,
 
       if (!content.empty())
       {
-        hash["exceptionList"][0]["textList"].PushBack(
-            str(format("Content: %1%)") % request.getContent()));
+        // Echo only the start of a large request body, the response would otherwise be several
+        // times larger than the request
+        const std::size_t max_echo = 4096;
+        if (content.size() > max_echo)
+          content = content.substr(0, max_echo) + "... (" + std::to_string(content.size()) +
+                    " bytes)";
+        hash["exceptionList"][0]["textList"].PushBack(str(format("Content: %1%)") % content));
       }
     }
     else if (method == SmartMet::Spine::HTTP::RequestMethod::GET)

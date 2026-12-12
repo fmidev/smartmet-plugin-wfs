@@ -1,4 +1,5 @@
 #include "XPathSnapshot.h"
+#include "XmlParser.h"
 #include "XmlUtils.h"
 #include <macgyver/Exception.h>
 #include <macgyver/TypeName.h>
@@ -96,6 +97,7 @@ void XPathSnapshot::parse_dom_document(const std::string& src, const std::string
 {
   try
   {
+    SmartMet::Plugin::WFS::Xml::check_nesting_depth(src);
     MemBufInputSource input_source(
         reinterpret_cast<const XMLByte*>(src.c_str()), src.length(), public_id.c_str());
     parse_dom_document(&input_source);

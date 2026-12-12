@@ -126,6 +126,14 @@ class ParserMT
 };
 
 /**
+ *  @brief Throws XmlError if the elements of the document are nested deeper than max_depth.
+ *
+ *  Xerces resolves namespace prefixes by walking the whole element stack, which makes deeply
+ *  nested documents quadratic to parse: a request body of under 1 MB took over 10 seconds.
+ */
+void check_nesting_depth(const std::string& xml, std::size_t max_depth = 256);
+
+/**
  *  @brief Parses XML document from std::string without validation.
  */
 std::shared_ptr<xercesc::DOMDocument> str2xmldom(const std::string& src,

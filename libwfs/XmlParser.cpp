@@ -12,6 +12,7 @@
 #include <xercesc/framework/MemBufInputSource.hpp>
 #include <xercesc/framework/XMLGrammarPoolImpl.hpp>
 #include <xercesc/util/BinFileInputStream.hpp>
+#include <cstring>
 #include <fstream>
 #include <iostream>
 #include <string>
@@ -108,6 +109,7 @@ std::shared_ptr<xercesc::DOMDocument> Parser::parse_string(
 {
   try
   {
+    check_nesting_depth(xml_data);
     xercesc::MemBufInputSource input(
         (const XMLByte *)xml_data.c_str(), xml_data.length(), doc_id.c_str());
     return parse_input(input, std::move(root_element_cb));
@@ -295,6 +297,75 @@ void ParserMT::dump_schema_cache(std::ostream& os)
   entity_resolver->merge_downloaded_schemas();
   boost::archive::text_oarchive oa(os);
   oa << *entity_resolver;
+}
+
+void check_nesting_depth(const std::string &xml, std::size_t max_depth)
+{
+  const auto skip_past = [&xml](std::size_t pos, const char *end) -> std::size_t
+  {
+    const auto i = xml.find(end, pos);
+    return (i == std::string::npos ? xml.size() : i + std::strlen(end));
+  };
+
+  std::size_t depth = 0;
+  std::size_t pos = 0;
+  const std::size_t n = xml.size();
+  while ((pos = xml.find('<', pos)) != std::string::npos)
+  {
+    if (xml.compare(pos, 4, "<!--") == 0)
+      pos = skip_past(pos + 4, "-->");
+    else if (xml.compare(pos, 9, "<![CDATA[") == 0)
+      pos = skip_past(pos + 9, "]]>");
+    else if (xml.compare(pos, 2, "<?") == 0)
+      pos = skip_past(pos + 2, "?>");
+    else if (xml.compare(pos, 2, "<!") == 0)
+    {
+      // DOCTYPE, possibly with an internal subset in brackets
+      int brackets = 0;
+      for (pos += 2; pos < n; ++pos)
+      {
+        const char ch = xml[pos];
+        if (ch == '[')
+          ++brackets;
+        else if (ch == ']')
+          --brackets;
+        else if (ch == '>' && brackets <= 0)
+          break;
+      }
+      ++pos;
+    }
+    else if (xml.compare(pos, 2, "</") == 0)
+    {
+      if (depth > 0)
+        --depth;
+      pos = skip_past(pos + 2, ">");
+    }
+    else
+    {
+      // Start tag: find its end outside quoted attribute values
+      char quote = 0;
+      char prev = 0;
+      for (++pos; pos < n; ++pos)
+      {
+        const char ch = xml[pos];
+        if (quote != 0)
+        {
+          if (ch == quote)
+            quote = 0;
+        }
+        else if (ch == '"' || ch == '\'')
+          quote = ch;
+        else if (ch == '>')
+          break;
+        prev = ch;
+      }
+      ++pos;
+      if (prev != '/' && ++depth > max_depth)
+        throw XmlError("The XML elements are nested deeper than " + std::to_string(max_depth) +
+                           " levels",
+                       XmlError::FATAL_ERROR);
+    }
+  }
 }
 
 std::shared_ptr<xercesc::DOMDocument> str2xmldom(const std::string &src,
