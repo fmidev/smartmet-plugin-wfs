@@ -3,7 +3,7 @@
 %define SPECNAME smartmet-plugin-%{DIRNAME}
 Summary: SmartMet WFS plugin
 Name: %{SPECNAME}
-Version: 26.12.11
+Version: 26.12.12
 Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
@@ -185,6 +185,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/smartmet/plugin/wfs/request/*.h
 
 %changelog
+* Sat Dec 12 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.12-1.fmi
+- XML requests nested deeper than 256 levels are rejected
+- Error responses echo at most 4 kB of the request
+
 * Fri Dec 11 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.11-1.fmi
 - Feature ids use the OpenSSL EVP interface (SHA1_* is deprecated in OpenSSL 3); the ids are unchanged
 - An exception in the stored query directory monitor no longer terminates the server
