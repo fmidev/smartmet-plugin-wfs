@@ -77,8 +77,10 @@ class PluginImpl
 
   SmartMet::Spine::CRSRegistry& get_crs_registry() const { return itsCRSRegistry; }
 
-  void set_data_source(const std::string& ds) { data_source = ds; }
-  const std::string& get_data_source() const { return data_source; }
+  // The data source is a request parameter. It is kept per thread, since a request is handled
+  // by a single thread while the plugin serves many requests concurrently.
+  static void set_data_source(const std::string& ds) { data_source = ds; }
+  static const std::string& get_data_source() { return data_source; }
   const std::string& get_primary_data_source() const { return primary_data_source; }
   bool is_gridengine_disabled() const { return gridengine_disabled; }
 
@@ -278,7 +280,7 @@ class PluginImpl
   int debug_level;
   std::string fallback_hostname;
   std::string fallback_protocol;
-  std::string data_source;
+  static thread_local std::string data_source;
   std::string primary_data_source;
   bool gridengine_disabled{false};
 

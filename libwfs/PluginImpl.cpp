@@ -94,6 +94,8 @@ struct PluginImpl::RequestResult
   RequestResult() = default;
 };
 
+thread_local std::string PluginImpl::data_source;
+
 PluginImpl::PluginImpl(SmartMet::Spine::Reactor* theReactor,
                        const char* theConfig,
                        Spine::CRSRegistry& crs_registry)
