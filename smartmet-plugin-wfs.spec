@@ -4,7 +4,7 @@
 Summary: SmartMet WFS plugin
 Name: %{SPECNAME}
 Version: 26.12.12
-Release: 2%{?dist}.fmi
+Release: 3%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
 URL: https://github.com/fmidev/smartmet-plugin-wfs
@@ -48,10 +48,10 @@ BuildRequires: smartmet-library-macgyver-devel >= 26.12.11
 BuildRequires: smartmet-engine-contour-devel >= 26.12.3-2
 BuildRequires: smartmet-engine-geonames-devel >= 26.12.3-2
 BuildRequires: smartmet-engine-gis-devel >= 26.12.3-3
-BuildRequires: smartmet-engine-grid-devel >= 26.12.4-2
+BuildRequires: smartmet-engine-grid-devel >= 26.12.12
 BuildRequires: smartmet-engine-querydata-devel >= 26.12.3-2
-BuildRequires: smartmet-library-grid-content-devel >= 26.12.10-1
-BuildRequires: smartmet-library-grid-files-devel >= 26.12.4
+BuildRequires: smartmet-library-grid-content-devel >= 26.12.12
+BuildRequires: smartmet-library-grid-files-devel >= 26.12.12
 %if %{with observation}
 BuildRequires: smartmet-engine-observation-devel >= 26.12.3
 %endif
@@ -69,9 +69,9 @@ Requires: smartmet-library-trax >= 26.12.3
 Requires: smartmet-engine-contour >= 26.12.3-2
 Requires: smartmet-engine-geonames >= 26.12.3-2
 Requires: smartmet-engine-gis >= 26.12.3-3
-Requires: smartmet-engine-grid >= 26.12.4-2
-Requires: smartmet-library-grid-content >= 26.12.10-1
-Requires: smartmet-library-grid-files >= 26.12.4
+Requires: smartmet-engine-grid >= 26.12.12
+Requires: smartmet-library-grid-content >= 26.12.12
+Requires: smartmet-library-grid-files >= 26.12.12
 %if %{with observation}
 Requires: smartmet-engine-observation >= 26.12.3
 %endif
@@ -127,7 +127,7 @@ Obsoletes: smartmet-brainstorm-wfs-debuginfo < 16.11.1
 %if %{with observation}
 #TestRequires: smartmet-engine-observation >= 26.12.3
 %endif
-#TestRequires: smartmet-engine-grid >= 26.12.4-2
+#TestRequires: smartmet-engine-grid >= 26.12.12
 #TestRequires: valkey
 #TestRequires: smartmet-library-grid-files-test >= 26.10.20
 # Required by top level Makefile
@@ -185,6 +185,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/smartmet/plugin/wfs/request/*.h
 
 %changelog
+* Sat Dec 12 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.12-3.fmi
+- Rebuilt against grid-files 26.12.12 (ABI change)
+
 * Sat Dec 12 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.12-2.fmi
 - The requested data source is kept per request instead of in the plugin
 
