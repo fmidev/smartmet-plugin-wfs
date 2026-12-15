@@ -44,7 +44,7 @@ BuildRequires: smartmet-library-spine-devel >= 26.12.12
 BuildRequires: smartmet-library-gis-devel >= 26.12.3-2
 BuildRequires: smartmet-library-trax-devel >= 26.12.3
 BuildRequires: smartmet-library-locus-devel >= 26.12.3
-BuildRequires: smartmet-library-macgyver-devel >= 26.12.11
+BuildRequires: smartmet-library-macgyver-devel >= 26.12.15
 BuildRequires: smartmet-engine-contour-devel >= 26.12.3-2
 BuildRequires: smartmet-engine-geonames-devel >= 26.12.3-2
 BuildRequires: smartmet-engine-gis-devel >= 26.12.3-3
@@ -61,7 +61,7 @@ Requires: libcurl
 Requires: jsoncpp
 Requires: zlib
 Requires: smartmet-library-locus >= 26.12.3
-Requires: smartmet-library-macgyver >= 26.12.11
+Requires: smartmet-library-macgyver >= 26.12.15
 Requires: smartmet-library-spine >= 26.12.12
 Requires: smartmet-library-timeseries >= 26.12.3
 Requires: smartmet-library-gis >= 26.12.3-2
@@ -117,7 +117,7 @@ Obsoletes: smartmet-brainstorm-wfs-debuginfo < 16.11.1
 #TestRequires: smartmet-test-db >= 26.5.8
 #TestRequires: smartmet-test-data >= 26.8.26
 #TestRequires: smartmet-utils-devel >= 26.9.3
-#TestRequires: smartmet-library-macgyver >= 26.12.3-3
+#TestRequires: smartmet-library-macgyver >= 26.12.15
 #TestRequires: smartmet-library-gis >= 26.12.3-2
 #TestRequires: smartmet-library-newbase >= 26.12.3
 #TestRequires: smartmet-library-spine-plugin-test >= 26.11.26
