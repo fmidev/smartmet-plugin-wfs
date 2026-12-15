@@ -47,7 +47,8 @@ std::string bw::SupportsTimeZone::get_tz_name(const RequestParameterMap& param_v
     std::string result = "UTC";
     if (param_values.count(P_TZ))
       result = param_values.get_single<std::string>(P_TZ);
-    return result;
+    // Client aliases (local, utctime) are replaced here, engines see only canonical names
+    return Fmi::TimeZones::canonical_name(result);
   }
   catch (...)
   {
