@@ -12,6 +12,7 @@ DEFINES = -DUNIX -D_REENTRANT
 INCLUDES += -Iinclude
 
 LIBS += $(PREFIX_LDFLAGS) \
+	-lsmartmet-grid-content \
 	-lsmartmet-gis \
 	-lsmartmet-spine \
 	-lsmartmet-newbase \
