@@ -62,7 +62,7 @@ Fmi::TimeZonePtr bw::SupportsTimeZone::get_tz_for_site(double longitude,
 {
   try
   {
-    if (ba::iequals(tz_name, "local"))
+    if (ba::iequals(tz_name, "localtime"))
     {
       return geo_engine->getTimeZone(longitude, latitude);
     }
