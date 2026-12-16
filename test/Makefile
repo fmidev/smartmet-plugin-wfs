@@ -20,13 +20,16 @@ endif
 
 all:
 
-clean:
-	$(MAKE) -C base $@
-	$(MAKE) -C real $@
-	$(MAKE) -C grid $@
-	rm -f cnf/geonames.conf
-	rm -fr tmp-geonames-db
-	rm -f tmp-geonames-db.log
+clean: clean-base clean-real clean-grid
+
+clean-base:
+	$(MAKE) -C base clean
+
+clean-real:
+	$(MAKE) -C real clean
+
+clean-grid:
+	$(MAKE) -C grid clean
 
 test:	$(TEST_PREPARE_TARGETS)
 	@ok=true; \
