@@ -21,11 +21,12 @@ endif
 all:
 
 clean:
-	for test_dir in $(TEST_DIRECTORIES) ; do $(MAKE) -C $$test_dir clean; done
+	$(MAKE) -C base $@
+	$(MAKE) -C real $@
+	$(MAKE) -C grid $@
 	rm -f cnf/geonames.conf
 	rm -fr tmp-geonames-db
 	rm -f tmp-geonames-db.log
-	rm -rf conf/grid # FIXME: remove this
 
 test:	$(TEST_PREPARE_TARGETS)
 	@ok=true; \
