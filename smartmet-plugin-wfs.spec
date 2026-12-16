@@ -3,8 +3,8 @@
 %define SPECNAME smartmet-plugin-%{DIRNAME}
 Summary: SmartMet WFS plugin
 Name: %{SPECNAME}
-Version: 26.12.12
-Release: 3%{?dist}.fmi
+Version: 26.12.16
+Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
 URL: https://github.com/fmidev/smartmet-plugin-wfs
@@ -185,6 +185,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/smartmet/plugin/wfs/request/*.h
 
 %changelog
+* Wed Dec 16 2026 Andris Pavēnis <andris.pavenis@fmi.fi> 26.12.16-1.fmi
+- Replace the time zone aliases local and utctime for tz parameter
+
 * Sat Dec 12 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.12-3.fmi
 - Rebuilt against grid-files 26.12.12 (ABI change)
 
