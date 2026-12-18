@@ -50,7 +50,7 @@ BuildRequires: smartmet-engine-geonames-devel >= 26.12.3-2
 BuildRequires: smartmet-engine-gis-devel >= 26.12.3-3
 BuildRequires: smartmet-engine-grid-devel >= 26.12.12
 BuildRequires: smartmet-engine-querydata-devel >= 26.12.3-2
-BuildRequires: smartmet-library-grid-content-devel >= 26.12.12
+BuildRequires: smartmet-library-grid-content-devel >= 26.12.18
 BuildRequires: smartmet-library-grid-files-devel >= 26.12.12
 %if %{with observation}
 BuildRequires: smartmet-engine-observation-devel >= 26.12.3

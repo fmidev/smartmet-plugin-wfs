@@ -4,7 +4,7 @@ Global data object:
    fmi_apikey_prefix = "";
    groups = [
               {
-                'dataOriginTime' : "2008-08-05T03:00:00Z",
+                'dataOriginTime' : "2008-08-05T05:00:00Z",
                 'featureId' : "WFS-D3lj5L.ysHmkM3f9L1iRWk_0_r2JTows2bfyy48PPo6dcMPLDty9MvKFpYsufTuqaduW1x9CoSsE1UJjY.XOtSLQpx3TpozZNmdl3ZKmnbltcfQqE44M2ndknZcPLLz6VsOzTkkMzPl36cnOsxs1cMmTV0a8vnvv5ZL._tl5d.WnphxbMsTS2Ze2XZU88MtTM2b8eHZlrUzab8aSu69MzhrbcPiJp59MO7HlpWroQGtt08.endnqZfHSsbdh3MrbvyZdlY3DDsZXDDyw7a2q.ndkiaeWXH00791bFfTuyVsuPpv5Tada1fTuyU.GXLkm062I2_PJ3dMu7np6ea3K.XD00ZeVPztxb9jOtyvlw9NGXlT87cW_YxrMlyd2TL4reqb.mHZD2b.uSHv7ZeVbkjTn0Q9m_rkh7.2XlW1M394ezf1yQ9_bLyrsm6cmTZlg7skzf3h7N_XJD39svKuCblyaeu2Hs39ckPf2y8q0KHLLz59eWWsahvoV3UOW_Fhxadmnp5qaOu7Jl5c.m_ltriocsuPTw09MPTTv3Rt_LbXFQ5Zcenhp6YemnfuqeeGWt6lhyacPTTv3R9m_Fh2VrUsOTTh6ad.6ZXrQkddunJp6ea4qHLLj08NPTD00791LD0y1rVMu3hl5YenXllrQiZe9Dfp3dKzq.ndkqzadZ1fTuyVptNuc.m_llyceuXl5v6clc2bfyy48PPo6dcMPLDty9MvJodNO3La37stY1WpDAA--",
                 'groupId' : "1-1",
                 'metadata' : {
@@ -132,7 +132,7 @@ Global data object:
                 'phenomenonEndTime' : "2008-08-07T00:00:00Z",
                 'phenomenonStartTime' : "2008-08-05T12:00:00Z",
                 'producerName' : "",
-                'resultTime' : "2008-08-05T03:00:00Z",
+                'resultTime' : "2008-08-05T05:00:00Z",
                 'returnArray' : [
                                   {
                                     'data' : [
@@ -435,7 +435,7 @@ Global data object:
                                     'data' : [
                                                "50.0",
                                                "897.8",
-                                               "8.7",
+                                               "8.8",
                                                "nan",
                                                "3.0",
                                                "0.0",
@@ -456,8 +456,8 @@ Global data object:
                                                "0.0",
                                                "14.2",
                                                "6.4",
-                                               "-6.7",
-                                               "-5.6"
+                                               "-6.8",
+                                               "-5.7"
                                              ],
                                     'epochTime' : 1217970000,
                                     'epochTimeStr' : "2008-08-05T21:00:00Z",
@@ -501,7 +501,7 @@ Global data object:
                                     'data' : [
                                                "30.0",
                                                "896.1",
-                                               "9.0",
+                                               "8.9",
                                                "nan",
                                                "2.0",
                                                "0.0",
@@ -522,7 +522,7 @@ Global data object:
                                                "0.0",
                                                "14.0",
                                                "7.4",
-                                               "-5.0",
+                                               "-4.9",
                                                "-7.4"
                                              ],
                                     'epochTime' : 1217977200,
@@ -534,7 +534,7 @@ Global data object:
                                     'data' : [
                                                "30.0",
                                                "909.1",
-                                               "9.0",
+                                               "8.9",
                                                "nan",
                                                "2.0",
                                                "0.0",
@@ -555,8 +555,8 @@ Global data object:
                                                "0.0",
                                                "13.9",
                                                "7.9",
-                                               "-5.0",
-                                               "-7.5"
+                                               "-4.9",
+                                               "-7.4"
                                              ],
                                     'epochTime' : 1217980800,
                                     'epochTimeStr' : "2008-08-06T00:00:00Z",

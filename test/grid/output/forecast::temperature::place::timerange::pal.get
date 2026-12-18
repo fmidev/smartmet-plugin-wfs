@@ -4,7 +4,7 @@ Global data object:
    fmi_apikey_prefix = "";
    groups = [
               {
-                'dataOriginTime' : "2008-08-05T03:00:00Z",
+                'dataOriginTime' : "2008-08-05T05:00:00Z",
                 'featureId' : "WFS-EfymAd6x0219t07NEzm_YVa8RaWJTows2bfyy48PPo6dcMPLDty9MvKFpYsufTuqaduW1x9CoSsE1UJjY.XOtSLQpx3TpozZNmdl3ZKmnbltcfQqE44M2ndknZcPLLz6VsOzTkkMzPl36cnOsxs1cMmTV0a8vnvv5ZL._tl5d.WnphxbMsTS2Ze2XZU88MtTM2b8eHZlrUzab8aSu69MzhrbcPiJp59MO7HlpWroQGtt08.endnqZfHSsbdh3MrbvyZdlY3DDsZXDDyw7a1umXbwy8sPTryytzn038suTj1y8vN_Tkrmzb.WXHh59HTrhh5YduXpl5NDpp25bW_dlrGq1IYA",
                 'groupId' : "1-1",
                 'metadata' : {
@@ -36,7 +36,7 @@ Global data object:
                 'phenomenonEndTime' : "2008-08-07T00:00:00Z",
                 'phenomenonStartTime' : "2008-08-05T12:00:00Z",
                 'producerName' : "",
-                'resultTime' : "2008-08-05T03:00:00Z",
+                'resultTime' : "2008-08-05T05:00:00Z",
                 'returnArray' : [
                                   {
                                     'data' : [
