@@ -119,7 +119,7 @@ Obsoletes: smartmet-brainstorm-wfs-debuginfo < 16.11.1
 #TestRequires: smartmet-utils-devel >= 26.9.3
 #TestRequires: smartmet-library-macgyver >= 26.12.15
 #TestRequires: smartmet-library-gis >= 26.12.3-2
-#TestRequires: smartmet-library-newbase >= 26.12.3
+#TestRequires: smartmet-library-newbase >= 26.12.18
 #TestRequires: smartmet-library-spine-plugin-test >= 26.11.26
 #TestRequires: smartmet-engine-geonames >= 26.12.3-2
 #TestRequires: smartmet-engine-gis >= 26.12.3-3
